@@ -596,6 +596,9 @@ $('#mix').addEventListener('click',()=>{F.forEach(e=>e.value=Math.round(R()*100)
 const keep=[...F,yr,lim],hot=window.claude?.hot;hot?.snapshot?.(()=>({v:keep.map(e=>e.value)}));
 const start=d=>{d?.v?.forEach((x,k)=>{if(keep[k])keep[k].value=x});read();curve();rules();go(true)};
 hot?.ready?hot.ready(start):start(hot?.data);
+// fonts change the layout, so line a direct link up again unless the visitor has already moved
+if(location.hash){history.scrollRestoration='manual';let moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>moved=true,{once:true,passive:true}));
+  const again=()=>{if(!moved)go(true)};document.fonts?.ready.then(again);addEventListener('load',()=>{again();setTimeout(again,350)})}
 }
 </script>
 </body>
