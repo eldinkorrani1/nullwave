@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nullwave</title>
+<meta name="claude:search" content="An animated, futuristic website and whitepaper for Nullwave, a private digital currency in development. Thousands of particles morph through twelve sculptures, from a ringed planet to a black hole, coin and book, as the visitor scrolls flat fields of dark teal, coral, ice and lilac. Visitors hide a sample receipt, move a supply slider, bend their own form, read questions and answers, and open an illustrated crypto whitepaper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#e6f5f2;--disp:"Unbounded","Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:#081517}
+body{margin:0;font:18px/1.5 "Inter",system-ui,sans-serif;overflow-x:clip}
+a,button{color:inherit;font-family:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+header{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px max(6vw,20px);color:var(--ink)}
+header a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:10px}
+.brand{font:600 18px var(--disp)}
+nav{display:flex;gap:26px;font-size:16px;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+#bar{position:fixed;z-index:4;top:0;left:0;width:100%;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:0 0}
+
+#site>section{min-height:100vh;min-height:100svh;background:var(--b);color:var(--i);display:flex;align-items:center;padding:104px max(6vw,20px) 64px}
+.in{--cut:-24px;-webkit-mask-image:linear-gradient(transparent var(--cut),#000 calc(var(--cut) + 24px));mask-image:linear-gradient(transparent var(--cut),#000 calc(var(--cut) + 24px));margin-block:-8px;padding:8px;position:relative;z-index:2;width:min(46%,640px)}
+#site>section:nth-of-type(even) .in{margin-left:auto}
+#top,#why,#end{--b:#081517;--i:#e6f5f2;--a:#ff5a43;--at:#1b0704}
+#private,#coin{--b:#ff5a43;--i:#1b0704;--a:#1b0704;--at:#fff1ec}
+#protected,#road{--b:#e2f4f0;--i:#08282b;--a:#0b5a5c;--at:#fff}
+#shared,#paper{--b:#c4b6ff;--i:#160f33;--a:#160f33;--at:#fff}
+#how,#play{--b:#06363a;--i:#e6f5f2;--a:#ff5a43;--at:#1b0704}
+#faq{--b:#e2f4f0;--i:#08282b;--a:#0b5a5c;--at:#fff}
+h1,h2{font-family:var(--disp);font-weight:500;letter-spacing:-.025em;line-height:1.06;margin:0 0 .4em;font-size:clamp(32px,4.5vw,72px);text-wrap:balance}
+.w{display:inline-block}
+#site p{margin:0 0 1.4em;max-width:38ch;text-wrap:pretty}
+.btn{font-weight:600;font-size:17px;display:inline-flex;align-items:center;min-height:52px;padding:12px 28px;border:0;border-radius:999px;background:var(--a);color:var(--at);text-decoration:none;cursor:pointer;transition:transform .25s}
+.btn:hover{transform:scale(1.05)}
+.btn.o{background:none;color:var(--i);box-shadow:inset 0 0 0 2px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#site small{font-size:14px;display:block;margin-top:12px}
+
+/* receipt */
+.rcpt{background:#fff1ec;color:#1b0704;border-radius:22px;padding:22px 24px;max-width:430px;margin:0 0 16px}
+.rcpt dl{margin:0;display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 12px}
+.rcpt dt{font-size:15px}.rcpt dd{margin:0;font-weight:600;overflow:hidden;white-space:nowrap}
+.rcpt .amt{font:600 28px/1.2 var(--disp)}
+.seg{display:inline-flex;flex-wrap:wrap;border-radius:999px;box-shadow:inset 0 0 0 2px currentColor}
+.seg button{border:0;background:none;font-size:16px;font-weight:600;min-height:48px;padding:10px 20px;border-radius:999px;cursor:pointer}
+.seg [aria-pressed=true]{background:var(--a);color:var(--at)}
+
+/* steps, roadmap */
+.steps,.stages{list-style:none;margin:0;padding:0;display:grid;gap:22px;max-width:470px}
+.steps li{padding-left:34px;position:relative}
+.steps b,.stages b{display:block;font:500 21px/1.3 var(--disp)}
+.steps li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #8ff0e0;transition:.5s}
+.steps li::after{content:"";position:absolute;left:8px;top:29px;bottom:-21px;width:2px;background:#8ff0e0;transform:scaleY(0);transform-origin:0 0}
+.steps li:last-child::after{display:none}
+.steps li.on::before{background:var(--a);box-shadow:0 0 0 6px rgba(255,90,67,.3)}
+.steps li.on::after{transform:none;transition:transform 2.8s linear}
+.stages{gap:14px}
+.stages li{padding:0 0 14px;border-bottom:2px solid rgba(8,40,43,.18)}
+.stages .now{border-color:#ff5a43}
+.stages span{font-size:14px;font-weight:600;background:#ff5a43;color:#1b0704;border-radius:99px;padding:3px 12px;margin-left:8px;font-family:"Inter",system-ui,sans-serif;white-space:nowrap}
+
+/* coin */
+.big{font:600 clamp(44px,6.4vw,92px)/1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#curve{display:block;width:100%;max-width:520px;height:120px;margin:16px 0 0}
+label{display:flex;align-items:center;gap:18px;font-weight:600;max-width:420px}
+label span{width:56px}
+label.yr{max-width:520px;margin-bottom:16px}
+input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--a)}
+.go{margin-top:18px}
+
+details{border-bottom:2px solid rgba(8,40,43,.2);max-width:560px}
+summary{cursor:pointer;font-weight:600;font-size:19px;padding:15px 34px 15px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:23px;width:10px;height:10px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .3s}
+[open] summary::after{transform:translateY(5px) rotate(225deg)}
+
+/* whitepaper */
+#doc{color-scheme:light;background:#f4fbf9;color:#08282b;font-size:17px;line-height:1.65}
+.cover{background:#081517;color:#e6f5f2;position:relative;overflow:hidden;min-height:min(92vh,820px);display:flex;align-items:flex-end;padding:120px max(6vw,20px) 56px}
+#wave{position:absolute;inset:0;width:100%;height:100%}
+.cover div{position:relative;max-width:760px}
+.cover h1{font-size:clamp(34px,5vw,72px)}
+.cover p{margin:0;max-width:52ch}
+.sheet{max-width:1180px;margin:0 auto;padding:64px max(3vw,20px) 88px;display:grid;grid-template-columns:230px minmax(0,740px);gap:clamp(28px,6vw,90px)}
+.toc{position:sticky;top:32px;align-self:start;font-size:15px;display:grid}
+.toc a{text-decoration:none;padding:7px 0 7px 14px;border-left:3px solid #cfe5e0}
+.toc a.on{border-color:#ff5a43;font-weight:600}
+#doc h2{font-size:clamp(25px,2.7vw,36px);line-height:1.15;margin:0 0 .6em}
+#doc article section{padding-bottom:52px;scroll-margin-top:28px}
+#doc article p,#doc article li{max-width:68ch}
+#doc article p{margin:0 0 1em}
+#doc ul{padding-left:20px;margin:0 0 1em}#doc li{margin-bottom:7px}
+#doc article a{color:#0b5a5c}
+.sum{background:#ff5a43;color:#1b0704;border-radius:24px;padding:30px clamp(20px,4vw,40px);margin-bottom:52px;font-size:19px}
+.sum p:last-child{margin:0!important}
+figure{margin:28px 0;padding:26px clamp(16px,3vw,32px);background:#dcf0eb;border-radius:24px}
+figure svg{display:block;overflow:visible;width:100%;height:auto}
+figcaption{font-size:15px;margin-top:16px}
+.hb{margin-bottom:16px}.hb b{float:right}
+.hb i{display:block;clear:both;height:26px;border-radius:6px;background:#0b5a5c;min-width:4px}
+.hb i.c{background:#ff5a43}
+table{width:100%;border-collapse:collapse;margin:0 0 1em}
+td,th{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid #bcd9d3}
+.ring{transform-box:fill-box;transform-origin:center;animation:sp 40s linear infinite}.ring.r2{animation:sp 26s linear infinite reverse}.ring.r3{animation-duration:16s}
+@keyframes sp{to{transform:rotate(1turn)}}
+.foot{background:#081517;color:#e6f5f2;padding:44px max(6vw,20px);--a:#ff5a43;--at:#1b0704}
+
+body[data-view=paper] header{position:absolute}
+body[data-view=paper] #site,body[data-view=paper] #sky,body:not([data-view=paper]) #doc{display:none}
+
+@media(max-aspect-ratio:115/100){
+  #site>section{align-items:flex-end;padding-top:52vh;padding-bottom:44px}
+  .in,#site>section:nth-of-type(even) .in{width:100%;margin:0}
+  #site h1,#site h2{font-size:clamp(31px,8.2vw,62px)}
+}
+@media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}.toc{position:static;columns:2;display:block}.toc a{display:block}}
+@media screen and (max-width:600px){figure svg text{font-size:28px}}
+@media(max-width:760px){nav a:not(.k){display:none}}
+@media(prefers-reduced-motion:reduce){.btn,.steps *,summary::after{transition:none!important}.ring{animation:none!important}}
+@media print{
+  @page{size:A4;margin:16mm}:root{color-scheme:light!important}body{background:#fff}figure{padding:16px 24px!important;margin:16px 0!important}figure svg{max-width:86%;margin:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{background:#fff}header,#bar,.toc,.foot{display:none!important}
+  #doc{background:#fff;font-size:11pt}
+  .cover{min-height:225mm;border-radius:16px;padding:40px}.cover h1{font-size:44pt}
+  .sheet{display:block;padding:0;max-width:none}article{padding-top:0}.sum{break-before:page}
+  #doc h2{break-after:avoid}figure,tr,li{break-inside:avoid}#doc article section{padding-bottom:22px}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="bar" aria-hidden="true"></div>
+<header>
+  <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="13"/><path d="M3.5 16c3-7 5.500-7 8.300 0s5.500 7 8.300 0 5.400-7 8.400 0"/></svg>Nullwave</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#coin">The coin</a><a href="#road">Roadmap</a><a href="#faq">Questions</a><a class="k" href="#whitepaper">Whitepaper</a></nav>
+</header>
+
+<main id="site">
+<section id="top"><div class="in"><h1>Money for after the quantum leap</h1><p>Nullwave is a new private currency, designed for the computers that are coming as well as the ones we have. It is now in development.</p><div class="row"><a class="btn" href="#private">Look closer</a><a class="btn o" href="#whitepaper">Read the whitepaper</a></div></div></section>
+
+<section id="private"><div class="in"><h2>Nobody else's business</h2><p>On most blockchains, anyone can look up a payment. Here, hiding the details is where the design starts.</p>
+  <div class="rcpt"><dl id="rc"><dt>From</dt><dd>You</dd><dt>To</dt><dd>Maya</dd><dt>For</dt><dd>Dinner on Friday</dd><dt>Amount</dt><dd class="amt">25.00</dd></dl></div>
+  <div class="seg" role="group" aria-label="View the receipt as"><button type="button" id="v-you" aria-pressed="true">What you see</button><button type="button" id="v-all" aria-pressed="false">What others see</button></div>
+  <small>Sample receipt, showing the intended design.</small></div></section>
+
+<section id="protected"><div class="in"><h2>Layer around layer</h2><p>Spending will need more than one kind of lock, each built on different mathematics. If one is ever broken, another is still closed.</p><p>The locks can also be replaced. When stronger ones arrive, wallets can move to them.</p></div></section>
+
+<section id="shared"><div class="in"><h2>No centre, no owner</h2><p>Nullwave is meant to be run by the people who use it. The design has no head office, no master key, and nobody who can freeze your coins or undo your payment.</p></div></section>
+
+<section id="how"><div class="in"><h2>How a payment travels</h2>
+  <ol class="steps" id="steps"><li class="on"><b>Seal</b>Your wallet locks the details so only the person you are paying can open them.</li><li><b>Prove</b>It adds a mathematical proof that the payment is valid, without revealing what is inside.</li><li><b>Settle</b>The network checks the proof and makes the payment final. The same coins can't be spent twice.</li></ol></div></section>
+
+<section id="why"><div class="in"><h2>Something heavy is coming</h2><p>Most coins today rely on mathematics that a large enough quantum computer could undo. No machine can do it yet, and nobody knows the date.</p><p>Changing the locks early is far easier than changing them in a hurry.</p></div></section>
+
+<section id="coin"><div class="in"><h2>Every coin on a known schedule</h2>
+  <div class="big"><output id="cv" for="year">75.0</output>M</div><p id="ct" style="margin:6px 0 0">coins would exist after 8 years</p>
+  <svg id="curve" viewBox="0 0 520 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <label class="yr" for="year"><span>Year</span><input type="range" id="year" min="0" max="40" value="8"></label>
+  <p>The proposal is a limit of 100 million coins, released more slowly every year. None are set aside for founders.</p></div></section>
+
+<section id="road"><div class="in"><h2>One careful step at a time</h2>
+  <ol class="stages"><li class="now"><b>Research <span>We are here</span></b>Study what exists and write down what must be true.</li><li><b>Design</b>Specify every part and invite criticism.</li><li><b>Build</b>Network, wallet and private payments.</li><li><b>Test</b>A public trial with coins that have no value.</li><li><b>Audit, then decide</b>Independent experts review it before any launch.</li></ol></div></section>
+
+<section id="paper"><div class="in"><h2>The whole idea, written down</h2><p>The whitepaper explains the goals, the payment design, the coin, the plan and the risks in plain language.</p><a class="btn" href="#whitepaper">Read the whitepaper</a></div></section>
+
+<section id="play"><div class="in"><h2>Bend it yourself</h2><p>Shape your own form, or click anywhere to send a wave through it.</p>
+  <label for="fold"><span>Fold</span><input type="range" id="fold" min="0" max="100" value="55"></label>
+  <label for="twist"><span>Twist</span><input type="range" id="twist" min="0" max="100" value="35"></label>
+  <label for="pulse"><span>Ripple</span><input type="range" id="pulse" min="0" max="100" value="30"></label>
+  <button class="btn go" id="mix" type="button">Surprise me</button></div></section>
+
+<section id="faq"><div class="in"><h2>Good questions</h2>
+  <details open><summary>Can I buy Nullwave?</summary><p>No. There is no coin, no presale and no waiting list. If someone offers you one, it isn't ours.</p></details>
+  <details><summary>Is it unhackable?</summary><p>No, and be careful of any project that says so. The aim is that one failure alone is not enough to lose your money.</p></details>
+  <details><summary>Will payments be completely anonymous?</summary><p>The design hides names, amounts and balances. Some traces, such as when a payment was sent, are harder to hide, and the whitepaper says so.</p></details>
+  <details><summary>Does it run today?</summary><p>Not yet. Nullwave is at the research stage, and everything here describes what we intend to build.</p></details>
+  <details><summary>Will the code be public?</summary><p>That is the plan. People should be able to check the code before they trust it with money.</p></details>
+  <details><summary>When does it launch?</summary><p>There is no date. It launches only if independent reviews say it is ready.</p></details></div></section>
+
+<section id="end"><div class="in"><h2>Still taking shape</h2><p>Nullwave is a research project. Nothing is for sale, and nothing here is financial advice.</p><div class="row"><a class="btn" href="#whitepaper">Read the whitepaper</a><a class="btn o" href="#top">Back to the start</a></div></div></section>
+</main>
+
+<div id="doc">
+<div class="cover"><canvas id="wave" aria-hidden="true"></canvas><div><h1>Nullwave: private money for the quantum era</h1><p>Whitepaper, draft 0.1, December 2026. A research proposal. No network is running and no coin is for sale.</p></div></div>
+<div class="sheet">
+<nav class="toc" id="toc" aria-label="Whitepaper contents"></nav>
+<article>
+<div class="sum"><p>Nullwave is a proposed digital currency with two aims: payments that stay private by default, and protection that still holds when large quantum computers arrive.</p><p>It would combine published, publicly reviewed cryptography with a network that no person or company controls. This paper describes the goals, the approach, the coin, the plan and the open problems. It is a design, and none of it has been proven in operation.</p></div>
+
+<section id="wp-problem" data-t="The problem"><h2>Today's coins face two problems at once</h2>
+<p><b>They are exposed.</b> Most public blockchains publish every payment permanently. Once an address is linked to a person, their balance and history can be followed by anyone: an employer, a shop or a thief.</p>
+<p><b>They will age badly.</b> Most coins prove ownership with elliptic-curve signatures. In 1994 Peter Shor showed that a large quantum computer could break this kind of mathematics [1]. No such machine exists today, but the estimated effort keeps falling.</p>
+<figure><div class="hb">2017 estimate <b>130 billion steps</b><i style="width:100%" class="c"></i></div><div class="hb">2026 estimate <b>90 million steps</b><i style="width:.07%"></i></div><figcaption>Estimated basic quantum operations (Toffoli gates) needed to break the signature curve used by Bitcoin. The later figure is about 1,400 times smaller; its bar is widened so you can see it. Sources: [2], [3].</figcaption></figure>
+<p>Privacy adds urgency. Data recorded today can be stored and opened years later, so a private currency has to plan for future computers from its first day.</p></section>
+
+<section id="wp-goals" data-t="Goals"><h2>Six goals guide every decision</h2>
+<table><tbody>
+<tr><td><b>Private by default</b></td><td>Every payment is shielded. There is no less private mode to pick by accident.</td></tr>
+<tr><td><b>Quantum-ready from day one</b></td><td>No coin is ever protected only by mathematics that quantum computers are known to break.</td></tr>
+<tr><td><b>No single lock</b></td><td>One broken algorithm or one stolen device should not be enough to lose funds.</td></tr>
+<tr><td><b>No owner</b></td><td>No master key, no power to freeze accounts and no hidden allocation.</td></tr>
+<tr><td><b>Able to change</b></td><td>Cryptography can be replaced through an open process as knowledge improves.</td></tr>
+<tr><td><b>Honest</b></td><td>Limits are published, and results are measured before they are claimed.</td></tr>
+</tbody></table></section>
+
+<section id="wp-payment" data-t="How payments work"><h2>A payment is checked without being read</h2>
+<p>Think of each amount of money as a sealed envelope. The network stores the sealed envelopes. Only the owner can open one or spend what is inside.</p>
+<figure><svg viewBox="0 0 680 210" role="img" aria-label="A sealed payment travels from your wallet, through a network check, to the recipient"><path id="fl" d="M90 90C190 20 240 20 340 90S490 160 590 90" fill="none" stroke="#0b5a5c" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/><g fill="#08282b"><circle cx="90" cy="90" r="40"/><circle cx="340" cy="90" r="40"/><circle cx="590" cy="90" r="40"/></g><g fill="none" stroke="#e2f4f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M72 78h36v26H72zM98 91h10"/><path d="M322 91l12 12 24-26"/><path d="M572 94h36v22h-36zM579 94v-9a11 11 0 0 1 21-5"/></g><g><rect x="-17" y="-12" width="34" height="24" rx="4" fill="#ff5a43"/><path d="M-17-9L0 4 17-9" fill="none" stroke="#1b0704" stroke-width="2.500"/><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyPoints="0;.5;.5;1;1" keyTimes="0;.38;.5;.88;1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1;0 0 1 1"><mpath href="#fl"/></animateMotion></g><g font-family="Inter,system-ui,sans-serif" font-size="19" font-weight="600" fill="#08282b" text-anchor="middle"><text x="90" y="165">You seal it</text><text x="340" y="165">Network checks</text><text x="580" y="165">They open it</text></g></svg><figcaption>The payment stays sealed for the whole journey.</figcaption></figure>
+<p>To pay someone, your wallet creates a new sealed envelope for them and a second one for your change. It then attaches a zero-knowledge proof. This is a way to show that a statement is true without showing why. Here the statement is: these coins exist, I may spend them, they have not been spent before, and no money was created.</p>
+<p>Each spend also leaves a one-time marker. If anyone tries to spend the same coins again, the same marker appears and the network rejects the payment. The marker is designed not to reveal which coins it came from. This approach builds on published research into private payments [4].</p></section>
+
+<section id="wp-privacy" data-t="Privacy"><h2>What is hidden, and what is not</h2>
+<table><thead><tr><th>Designed to be hidden</th><th>Still visible</th></tr></thead><tbody>
+<tr><td>Who paid and who was paid</td><td>That a payment took place</td></tr>
+<tr><td>The amount</td><td>Roughly when it was recorded</td></tr>
+<tr><td>Wallet balances</td><td>The total number of coins issued</td></tr>
+<tr><td>Links between payments</td><td>The size of the data and the fee rules</td></tr>
+</tbody></table>
+<p>Privacy also depends on the crowd. When few people use a network, each one is easier to single out. Internet connections can leak information too, whatever the ledger hides. We will study and publish both effects instead of promising perfect anonymity.</p>
+<p>Owners should be able to share when they choose. A wallet could prove one payment to an accountant or a shop without opening the rest of its history.</p></section>
+
+<section id="wp-protection" data-t="Protection"><h2>Several locks, built from public standards</h2>
+<p>Nullwave will not invent its own cryptography. In August 2024 the US standards institute NIST published its first standards made to resist quantum computers [5]. The proposal is to require two kinds of signature together: ML-DSA, based on lattice problems, and SLH-DSA, based on hash functions. A forger would have to defeat both.</p>
+<figure><svg viewBox="0 0 680 330" role="img" aria-label="Three rotating rings around a coin: first signature, second signature and time to react"><g fill="none" stroke-width="16"><circle class="ring" cx="200" cy="165" r="140" stroke="#0b5a5c" stroke-dasharray="196 24"/><circle class="ring r2" cx="200" cy="165" r="106" stroke="#7d6ad6" stroke-dasharray="142 24"/><circle class="ring r3" cx="200" cy="165" r="72" stroke="#ff5a43" stroke-dasharray="89 24"/></g><circle cx="200" cy="165" r="36" fill="#08282b"/><path d="M178 165c7-18 15-18 22 0s15 18 22 0" fill="none" stroke="#e2f4f0" stroke-width="5" stroke-linecap="round"/><g stroke="#08282b" stroke-width="1.500"><path d="M333 100h57M306 165h84M264 230h126" /></g><g font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="600" fill="#08282b"><text x="402" y="107">First signature</text><text x="402" y="172">Second signature</text><text x="402" y="237">Time to react</text></g></svg><figcaption>Each ring stands for a separate obstacle between a thief and the coin.</figcaption></figure>
+<p>Wallets are planned to add everyday safety: keys on separate devices, optional waiting periods for large payments, offline signing, and a recovery key kept somewhere else.</p>
+<p>No algorithm lasts forever. Wallets will record which protections they use, so weaker ones can be retired and funds moved to stronger ones. Downgrades to weaker protection should be refused.</p></section>
+
+<section id="wp-network" data-t="The network"><h2>Agreement without a boss</h2>
+<p>A blockchain needs many strangers to agree on one history. The leading option for Nullwave is proof of stake with finality. Participants lock up coins to help confirm payments, and once a large majority has confirmed a block it cannot be reversed under the protocol's rules. Anyone who provably cheats loses locked coins.</p>
+<p>This uses far less energy than mining. It also has a known weakness: wealth can bring influence. Research will compare it with the alternatives before the choice is final, and no emergency administrator will be added to make the problem easier.</p>
+<p>Ordinary computers should be able to check the chain. If only data centres can take part, the network has an owner again.</p></section>
+
+<section id="wp-coin" data-t="The coin"><h2>A supply anyone can calculate</h2>
+<figure><svg viewBox="0 0 680 320" id="supply" role="img" aria-label="Coins issued over 40 years, rising quickly and then levelling off below 100 million"></svg><figcaption>Proposed supply. Half of all coins would be issued by year 4, three quarters by year 8, and 94% by year 16.</figcaption></figure>
+<ul><li>The proposed limit is 100 million coins.</li><li>The yearly release falls by half every four years, along a smooth curve.</li><li>There is no founder allocation, no presale and no hidden reserve.</li><li>New coins go to the people who help run the network.</li></ul>
+<p>Hidden amounts raise a fair question: how can anyone be sure that no extra coins were made? Each block would carry a proof that its payments balance and that new coins follow the schedule.</p>
+<p>One question is still open. As new coins run out, fees must pay for the network's security. If fees prove too small, the fixed limit may need to be reconsidered in public before launch.</p></section>
+
+<section id="wp-governance" data-t="Governance"><h2>Rules that outlive their founders</h2>
+<p>The code is planned to be open source, and builds should be reproducible, so anyone can confirm that a download matches the published code. Changes would be proposed in public, reviewed, and adopted only when the people running the network choose to install them.</p>
+<p>Founders would hold no special keys. If they all left, the network should carry on.</p></section>
+
+<section id="wp-roadmap" data-t="Roadmap"><h2>Each stage has to earn the next one</h2>
+<table><thead><tr><th>Stage</th><th>Finished when</th></tr></thead><tbody>
+<tr><td><b>Research</b> (now)</td><td>Existing work is reviewed and the assumptions are written down.</td></tr>
+<tr><td><b>Design</b></td><td>Full specifications are published and outside experts have commented.</td></tr>
+<tr><td><b>Build</b></td><td>The network, wallet and private payments work together in a closed test.</td></tr>
+<tr><td><b>Test</b></td><td>A public trial with valueless coins has run under realistic conditions and attack.</td></tr>
+<tr><td><b>Audit</b></td><td>Independent reviewers have reported and serious findings are fixed.</td></tr>
+<tr><td><b>Decision</b></td><td>The evidence supports a launch. If it doesn't, there is no launch.</td></tr>
+</tbody></table><p>There are no dates, because a deadline is a poor reason to release software that holds people's money.</p></section>
+
+<section id="wp-risks" data-t="Risks and limits"><h2>What could go wrong</h2>
+<ul>
+<li><b>It may not work as hoped.</b> This is a proposal. Performance, cost and privacy have not been measured.</li>
+<li><b>Software has bugs.</b> Mistakes in code are often a bigger danger than broken mathematics.</li>
+<li><b>Newer cryptography is less tested.</b> Quantum-resistant methods have had fewer years of public attack than older ones.</li>
+<li><b>Layers can share parts.</b> Some protections depend on the same building blocks, so they are not fully independent. The specification must list every shared dependency.</li>
+<li><b>Safety takes space.</b> Quantum-resistant signatures are many times larger than today's, which makes low fees and small downloads harder.</li>
+<li><b>Laws differ.</b> Private currencies are restricted in some places, and rules may change.</li>
+</ul><p>This paper is not an offer to sell anything and is not financial advice.</p></section>
+
+<section id="wp-refs" data-t="References"><h2>References</h2>
+<ol style="padding-left:22px">
+<li>P. Shor, <i>Algorithms for quantum computation: discrete logarithms and factoring</i>, 1994.</li>
+<li>M. Roetteler et al., <i>Quantum resource estimates for computing elliptic curve discrete logarithms</i>, 2017. <a href="https://arxiv.org/abs/1706.06752">arXiv 1706.06752</a></li>
+<li>Google Quantum AI et al., <i>Securing elliptic curve cryptocurrencies against quantum vulnerabilities</i>, 2026. <a href="https://arxiv.org/abs/2603.28846">arXiv 2603.28846</a></li>
+<li>E. Ben-Sasson et al., <i>Zerocash: decentralized anonymous payments from Bitcoin</i>, 2014. <a href="https://eprint.iacr.org/2014/349">ePrint 2014/349</a></li>
+<li>NIST, <i>FIPS 204</i> (ML-DSA) and <i>FIPS 205</i> (SLH-DSA), 2024. <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a>, <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a></li>
+</ol></section>
+</article></div>
+<div class="foot"><a class="btn" href="#top">Back to the site</a></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sin=Math.sin,cos=Math.cos,T=Math.PI*2,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const cv=$('#sky'),gl=cv.getContext('webgl',{alpha:true,antialias:false}),secs=$$('#site>section'),ins=secs.map(s=>s.firstElementChild);
+const N=innerWidth<700?11000:20000,inPaper=()=>document.body.dataset.view==='paper';
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+
+/* ---- sculptures: each function returns the position of one particle ---- */
+const R=Math.random,rnd=Array.from({length:N*4},R);
+const ball=i=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;return[r*cos(a),y,r*sin(a)]};
+const make=f=>{const o=new Float32Array(N*3);for(let i=0;i<N;i++)o.set(f(i),i*3);return o};
+const blob=(c,r)=>{let v;do v=[R()*2-1,R()*2-1,R()*2-1];while(Math.hypot(...v)>1);return v.map((x,k)=>c[k]+x*r)};
+const orb=make(i=>{
+  if(i%5===0){const a=R()*T,r=1.2+R()*.16;return[r*cos(a),.34*r*sin(a)+.03*sin(a*9),r*sin(a)]}
+  const p=ball(i),k=.8*(1+.13*sin(p[0]*6)*sin(p[1]*7+1)*cos(p[2]*5));return p.map(x=>x*k)});
+const vault=make(i=>{
+  if(i%3===0){const c=[R(),R(),R()].map(x=>x*2-1),a=i%9/3|0;c[a]=c[a]<0?-1:1;return c.map(x=>x*.3)}
+  const p=ball(i),b=Math.round(Math.asin(p[1])*7)/7,r=cos(b),a=Math.atan2(p[2],p[0]);return[r*cos(a),sin(b),r*sin(a)]});
+const knot=make(i=>{
+  const u=i/N*T,v=R()*T,at=t=>{const r=.62+.27*cos(3*t);return[r*cos(2*t),r*sin(2*t),.34*sin(3*t)]};
+  const p=at(u),q=at(u+.01),d=q.map((x,k)=>x-p[k]),l=Math.hypot(...d),t=d.map(x=>x/l);
+  let n=[-t[1],t[0],0];const m=Math.hypot(...n);n=n.map(x=>x/m);
+  const b=[t[1]*n[2]-t[2]*n[1],t[2]*n[0]-t[0]*n[2],t[0]*n[1]-t[1]*n[0]];
+  return p.map((x,k)=>1.08*(x+.14*(cos(v)*n[k]+sin(v)*b[k])))});
+const weave=make(()=>{
+  const w=6.6;
+  for(let tries=0;tries<40;tries++){
+    let[x,y,z]=blob([0,0,0],w),f=1;
+    for(let n=0;n<5;n++){f=sin(x)*cos(y)+sin(y)*cos(z)+sin(z)*cos(x);const a=cos(x)*cos(y)-sin(z)*sin(x),b=cos(y)*cos(z)-sin(x)*sin(y),c=cos(z)*cos(x)-sin(y)*sin(z),g=f/(a*a+b*b+c*c+.05);x-=a*g;y-=b*g;z-=c*g}
+    if(Math.abs(f)<.03&&Math.hypot(x,y,z)<w)return[x/w,y/w,z/w]}
+  return[0,0,0]});
+const helix=make(i=>{
+  if(i%4===0){const n=Math.floor(R()*17)-8,a=n*.42,u=R()*2-1;return[.46*u*cos(a),n*.125,.46*u*sin(a)].map(x=>x+(R()-.5)*.025)}
+  const y=R()*2.1-1.05,a=y*3.36+(i%2?Math.PI:0);return blob([.46*cos(a),y,.46*sin(a)],.075)});
+const hole=make(i=>{
+  if(i%5===0){const a=R()*T,r=.35+.04*R()*R();return[r*cos(a),r*sin(a),0]}
+  const r=.43+.58*Math.pow(R(),1.5),a=R()*T;return[r*cos(a),(R()-.5)*.05*r,r*sin(a)]});
+const coin=make(i=>{
+  const k=i%10,a=R()*T,s=R()<.5?-1:1;
+  if(k<2){const n=Math.floor(R()*72)/72*T;return[.95*cos(n),.95*sin(n),(R()-.5)*.2]}
+  if(k<4){const r=.86+R()*.08;return[r*cos(a),r*sin(a),s*.1]}
+  if(k<8){const x=R()*1.3-.65;return[x,.27*sin(x*9.6)+(R()-.5)*.13,s*(.1+R()*.05)]}
+  const r=Math.sqrt(R())*.86;return[r*cos(a),r*sin(a),s*.08]});
+const stair=make(i=>{
+  if(i%7===0){const a=R()*T;return[.07*cos(a),R()*2-1,.07*sin(a)]}
+  const n=Math.floor(R()*30),a=n*.42+R()*.36,r=.1+R()*.72,y=-1+n/14.7;
+  return i%3===0?[.82*cos(a),y+R()*.07,.82*sin(a)]:[r*cos(a),y+(R()<.5?0:.07),r*sin(a)]});
+const book=make(i=>{
+  const L=9,n=i%L,th=.16+n/(L-1)*(Math.PI-.32),u=R(),edge=R()<.16,row=Math.floor(R()*13);
+  const v=edge?(R()<.5?-1:1):-.8+row/12*1.6,w=edge?u:.12+u*.76*(row%4===3?.6:1),b=.26*sin(w*Math.PI)*cos(th);
+  return[w*1.08*cos(th),v*.72,.35-w*sin(th)*.95-Math.abs(b)*.6]});
+const ask=make(i=>{
+  const k=R();if(k<.13)return blob([0,-.88,0],.155);
+  if(k<.27)return blob([0,-.12-R()*.4,0],.125);
+  const a=(165-255*R())*Math.PI/180;return blob([.46*cos(a),.42+.46*sin(a),0],.125)});
+const drop=make(i=>{const r=Math.sqrt((i+.5)/N)*1.02,a=i*2.399963;return[r*cos(a),.42*cos(r*19)/(1+3.2*r),r*sin(a)]});
+const own=new Float32Array(N*3),base=make(ball),cur=[.55,.35,.3],vel=[0,0,0],goal=[.55,.35,.3];
+const bend=()=>{const[f,t,w]=cur;for(let i=0;i<N;i++){const j=i*3,x=base[j],y=base[j+1],z=base[j+2],a=Math.atan2(z,x),h=Math.sqrt(x*x+z*z);
+  const k=.84*(1+f*.55*cos(5*a+t*3*y)*h+w*.22*sin(y*16)),q=a+t*3.4*y;own[j]=h*k*cos(q);own[j+1]=y*(.84+.2*f);own[j+2]=h*k*sin(q)}};
+bend();
+
+const D0=['#5fd8c6','#ff5a43','#e6f5f2'],D1=['#1b0704','#fff1ec','#1b0704'],D2=['#0b5a5c','#ff5a43','#08282b'],D3=['#1d1445','#ffffff','#160f33'],D4=['#8ff0e0','#ff5a43','#e6f5f2'];
+// shape, colours, spin speed (0 = gentle sway), tilt, orbit speed
+const SC=[[orb,D0,.16,-.42],[vault,D1,.16,-.42],[knot,D2,.16,-.42],[weave,D3,.16,-.42],[helix,D4,.4,-.2],[hole,D0,0,-.2,1],[coin,D1,.55,-.12],[stair,D2,.22,-.4],[book,D3,0,-.55],[own,D4,.16,-.42],[ask,D2,0,0],[drop,D0,.16,-.42]]
+  .map(([s,c,spin,tilt,kep=0])=>({s,c:c.slice(0,2).map(rgb),ink:c[2],spin,tilt,kep}));
+const OWN=SC.findIndex(s=>s.s===own);
+
+if(gl){
+  const VS=`attribute vec3 a,b;attribute vec4 r;uniform float m,t,asp,px,sc,hit,born;uniform vec2 rot,off,ptr,kep;varying float d,c;
+  vec3 orbit(vec3 p,float k){float q=length(p.xz),g=k*t*.32/pow(q+.05,1.5)*step(abs(p.y),.045),x=cos(g),y=sin(g);return vec3(p.x*x-p.z*y,p.y,p.x*y+p.z*x);}
+  void main(){float k=clamp(m*1.6-r.x*.6,0.,1.);k=k*k*(3.-2.*k);float w=4.*k*(1.-k);
+  vec3 p=mix(kep.x>0.?orbit(a,kep.x):a,kep.y>0.?orbit(b,kep.y):b,k);p+=w*.45*vec3(sin(r.y*40.+p.y*3.),cos(r.z*40.+p.x*3.),sin(r.w*40.+p.z*3.));
+  float n=clamp(born*.62-r.x*.5,0.,1.);n=1.-pow(1.-n,4.);p=mix((r.yzw-.5)*vec3(7.,5.,5.),p,n);
+  float band=smoothstep(.16,0.,abs(p.y-1.6+mod(t*.5,4.5)));
+  p+=.012*sin(t*1.4+r.yzw*6.283);p.xz*=1.+.05*band;
+  p*=1.+.5*exp(-2.2*hit)*sin(9.*hit-length(p)*5.)*step(length(p)*.55,hit);
+  float cy=cos(rot.x),sy=sin(rot.x),cx=cos(rot.y),sx=sin(rot.y);
+  p=vec3(p.x*cy+p.z*sy,p.y,p.z*cy-p.x*sy);p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
+  float e=3.4/(3.4+max(p.z,-2.6));vec2 s=p.xy*e*sc;s.x/=asp;s+=off;
+  vec2 g=s-ptr;g.x*=asp;float q=exp(-dot(g,g)*22.)*.14;g=normalize(g+.0001)*q;g.x/=asp;s+=g;
+  gl_Position=vec4(s,0.,1.);d=clamp(.62-p.z*.42,.16,1.);c=max(step(.9,r.w),band*step(.45,r.z));gl_PointSize=px*(1.1+1.5*r.z+c)*e;}`;
+  const FS=`precision mediump float;varying float d,c;uniform float edge,al;uniform vec3 u1,u2,l1,l2;
+  void main(){vec2 q=gl_PointCoord-.5;float f=smoothstep(.5,.34,length(q))*d*al;vec3 k=gl_FragCoord.y>edge?mix(u1,u2,c):mix(l1,l2,c);gl_FragColor=vec4(k*f,f);}`;
+  const pr=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(pr,o)}
+  gl.linkProgram(pr);gl.useProgram(pr);
+  const U={};for(const n of['m','t','asp','px','sc','hit','born','rot','off','ptr','kep','edge','al','u1','u2','l1','l2'])U[n]=gl.getUniformLocation(pr,n);
+  const buf=(d,u)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,u);return b};
+  const B=SC.map((s,i)=>buf(s.s,i===OWN?gl.DYNAMIC_DRAW:gl.STATIC_DRAW)),RB=buf(new Float32Array(rnd),gl.STATIC_DRAW);
+  const link=(l,b,n)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)};
+  const LA=gl.getAttribLocation(pr,'a'),LB=gl.getAttribLocation(pr,'b');link(gl.getAttribLocation(pr,'r'),RB,4);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+
+  let W,H,D,hit=9,time=0,born=RM?9:0,last=0,mx=0,my=0,tx=0,ty=0,px=9,py=9,seen=-1,al=1;
+  const size=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;gl.viewport(0,0,cv.width,cv.height)};
+  const place=(i,wide)=>wide?[i%2?-.46:.46,-.02]:[0,.36];
+  const yaw=s=>s.spin?(time*s.spin+.5)%T:.42*sin(time*.6);
+  const frame=now=>{
+    requestAnimationFrame(frame);
+    const dt=Math.min(.05,(now-last)/1000);last=now;if(inPaper())return;
+    if(!RM)time+=dt;hit+=dt;born+=dt;
+    if(W!==cv.clientWidth||H!==cv.clientHeight)size();
+    const box=secs.map(s=>s.getBoundingClientRect());let i=0;while(i<secs.length-1&&box[i].bottom<=1)i++;
+    const j=Math.min(i+1,secs.length-1),bot=box[i].bottom;let m=i===j?0:clamp(1-bot/H);
+    const asp=W/H,wide=asp>1.15,o1=place(i,wide),o2=place(j,wide),s=m*m*(3-2*m);if(RM)m=Math.round(m);
+    // on narrow screens, dim the particles while long text passes over them
+    let want=1;if(!wide)for(const k of[i,j]){const r=ins[k].getBoundingClientRect();if(r.bottom>H*.08)want=Math.min(want,1-.86*clamp((H*.5-r.top)/(H*.16)))}
+    al+=(want-al)*Math.min(1,dt*9);
+    let moving=0;for(let k=0;k<3;k++){vel[k]+=((goal[k]-cur[k])*70-vel[k]*9)*dt;cur[k]+=vel[k]*dt;moving+=Math.abs(vel[k])+Math.abs(goal[k]-cur[k])}
+    if(moving>.002&&(i===OWN||j===OWN)){bend();gl.bindBuffer(gl.ARRAY_BUFFER,B[OWN]);gl.bufferSubData(gl.ARRAY_BUFFER,0,own)}
+    mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+    const p=SC[i],q=SC[j],y1=yaw(p);let dy=(yaw(q)-y1)%T;if(dy>Math.PI)dy-=T;if(dy<-Math.PI)dy+=T;
+    link(LA,B[i],3);link(LB,B[j],3);
+    gl.uniform1f(U.m,m);gl.uniform1f(U.t,time);gl.uniform1f(U.asp,asp);gl.uniform1f(U.px,D*Math.max(1,Math.min(W,H)/620));
+    gl.uniform1f(U.sc,wide?Math.min(.74,asp*.42):Math.min(.46,asp*.72));gl.uniform1f(U.hit,RM?9:hit);gl.uniform1f(U.born,born);gl.uniform1f(U.al,al);
+    gl.uniform2f(U.rot,y1+dy*s+mx*.5,p.tilt+(q.tilt-p.tilt)*s+my*.25);gl.uniform2f(U.off,o1[0]+(o2[0]-o1[0])*s,o1[1]);gl.uniform2f(U.ptr,px,py);gl.uniform2f(U.kep,p.kep,q.kep);
+    gl.uniform1f(U.edge,(H-bot)*D);gl.uniform3fv(U.u1,p.c[0]);gl.uniform3fv(U.u2,p.c[1]);gl.uniform3fv(U.l1,q.c[0]);gl.uniform3fv(U.l2,q.c[1]);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,N)};
+  size();
+  if(!RM){addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;if(e.pointerType==='mouse'){px=tx;py=-ty}});
+    document.documentElement.addEventListener('pointerleave',()=>{px=py=9});
+    addEventListener('click',()=>{hit=0})}
+  requestAnimationFrame(frame);
+}else cv.remove();
+
+/* ---- scroll: progress bar, header colour, text fading under the header ---- */
+const toc=$('#toc'),docs=$$('#doc article section');
+toc.innerHTML=docs.map(s=>`<a href="#${s.id}">${s.dataset.t}</a>`).join('');
+const root=document.documentElement,onScroll=()=>{
+  $('#bar').style.transform=`scaleX(${clamp(scrollY/Math.max(1,root.scrollHeight-innerHeight))})`;
+  if(inPaper()){root.style.setProperty('--ink',scrollY>$('.cover').offsetHeight?'#ff5a43':'#e6f5f2');
+    let k=-1;docs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});[...toc.children].forEach((a,i)=>a.classList.toggle('on',i===k));return}
+  let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<38)k=i});root.style.setProperty('--ink',SC[k].ink);
+  ins.forEach(e=>e.style.setProperty('--cut',Math.max(-24,70-e.getBoundingClientRect().top)+'px'))};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+
+/* ---- site and whitepaper are two views, chosen by the address hash ---- */
+const go=first=>{const h=location.hash.slice(1),paper=h==='whitepaper'||h.startsWith('wp-'),was=inPaper();
+  document.body.dataset.view=paper?'paper':'site';
+  const el=h&&h!=='whitepaper'&&document.getElementById(h);
+  if(el)el.scrollIntoView({behavior:RM||first||was!==paper?'instant':'smooth'});else if(paper||was!==paper)scrollTo({top:0,behavior:'instant'});
+  onScroll();drawWave&&drawWave()};
+let drawWave=null;
+addEventListener('hashchange',()=>go(false));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();go(false)}});
+
+/* ---- headlines rise word by word as they arrive ---- */
+if(!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;[...e.target.children].forEach((w,i)=>w.animate([{transform:'translateY(.7em) rotate(4deg)',opacity:0},{transform:'none',opacity:1}],{duration:750,delay:i*75,easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'}))}),{threshold:.3});
+  $$('#site h1,#site h2').forEach(h=>{h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');io.observe(h)})}
+
+/* ---- receipt that scrambles for everyone else ---- */
+{const dd=$$('#rc dd'),clear=dd.map(d=>d.textContent),G='▚▞▙▟▛▜░▒▓',mask=clear.map(t=>[...t].map(()=>G[Math.floor(R()*G.length)]).join(''));let run=0;
+  const view=hide=>{const id=++run,to=hide?mask:clear,t0=performance.now();$('#v-you').setAttribute('aria-pressed',!hide);$('#v-all').setAttribute('aria-pressed',hide);
+    dd.forEach(d=>hide?d.setAttribute('aria-label','hidden'):d.removeAttribute('aria-label'));
+    const tick=now=>{if(id!==run)return;const k=RM?1:clamp((now-t0)/800);dd.forEach((d,n)=>{const w=to[n];d.textContent=[...w].map((c,i)=>i/w.length<k?c:G[Math.floor(R()*G.length)]).join('')});if(k<1)requestAnimationFrame(tick)};tick(t0)};
+  $('#v-you').onclick=()=>view(false);$('#v-all').onclick=()=>view(true)}
+
+/* ---- payment steps ---- */
+{const li=[...$('#steps').children];if(RM)li.forEach(l=>l.classList.add('on'));else{let k=0;setInterval(()=>{k=(k+1)%(li.length+1);li.forEach((l,i)=>l.classList.toggle('on',i<=k&&k<li.length))},2800)}}
+
+/* ---- supply ---- */
+const S=t=>100*(1-2**(-t/4)),yr=$('#year');
+const curve=()=>{const y=+yr.value,X=t=>t*13,Y=v=>116-v*1.1;let d='',f='';for(let t=0;t<=40;t+=.5){const p=`${X(t)} ${Y(S(t)).toFixed(1)}`;d+=(t?'L':'M')+p;if(t<=y)f+=(t?'L':'M')+p}
+  $('#cv').textContent=S(y).toFixed(1);$('#ct').textContent=`coins would exist after ${y} year${y===1?'':'s'}`;
+  $('#curve').innerHTML=`<path d="${f}L${X(y)} 116L0 116Z" fill="#1b0704"/><path d="${d}" fill="none" stroke="#1b0704" stroke-width="3" vector-effect="non-scaling-stroke"/>`};
+yr.addEventListener('input',curve);
+{const X=t=>56+t*14.6,Y=v=>270-v*2.4;let d='';for(let t=0;t<=40;t+=.5)d+=(t?'L':'M')+X(t)+' '+Y(S(t)).toFixed(1);
+  $('#supply').innerHTML=`<g font-family="Inter,system-ui,sans-serif" font-size="16" fill="#08282b">`+[0,50,100].map(v=>`<path d="M56 ${Y(v)}H640" stroke="#9cc7be"/><text x="46" y="${Y(v)+5}" text-anchor="end">${v}M</text>`).join('')+[0,10,20,30,40].map(t=>`<text x="${X(t)}" y="300" text-anchor="middle">${t?t:'Year 0'}</text>`).join('')+
+  `<path d="${d}L640 270L56 270Z" fill="#0b5a5c" opacity=".16"/><path d="${d}" fill="none" stroke="#0b5a5c" stroke-width="4"/>`+[4,8,16].map(t=>`<circle cx="${X(t)}" cy="${Y(S(t))}" r="7" fill="#ff5a43"/><text x="${X(t)+13}" y="${Y(S(t))+20}" font-weight="600">Year ${t}: ${Math.round(S(t))}%</text>`).join('')+'</g>'}
+
+/* ---- play ---- */
+const F=['#fold','#twist','#pulse'].map($),read=()=>F.forEach((e,k)=>goal[k]=e.value/100);
+F.forEach(e=>e.addEventListener('input',read));
+$('#mix').addEventListener('click',()=>{F.forEach(e=>e.value=Math.round(R()*100));read()});
+
+/* ---- whitepaper cover: two wave sources interfering ---- */
+{const c=$('#wave'),g=c.getContext('2d');let t=2,last=0;
+  drawWave=()=>{const w=c.clientWidth,h=c.clientHeight;if(!w)return;const d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+    g.setTransform(d,0,0,d,0,0);g.fillStyle='#081517';g.fillRect(0,0,w,h);const n=38,a=[w*.36,h*.22],b=[w*.86,h*.3];
+    for(let r=0;r<n;r++){const z=r/(n-1),y0=h*(.1+.62*z*z+.05*z),amp=5+24*z;g.beginPath();g.moveTo(-5,h);
+      for(let x=-5;x<=w+8;x+=7){const q=(y0-h*.2)*2.6,d1=Math.hypot(x-a[0],q),d2=Math.hypot(x-b[0],q-60),v=sin(d1*.034-t*1.7)/(1+d1*.0035)+sin(d2*.034-t*1.7+Math.PI)/(1+d2*.0035);g.lineTo(x,y0-v*amp)}
+      g.lineTo(w+8,h);g.closePath();g.fill();g.strokeStyle=r%9===4?'#ff5a43':'#5fd8c6';g.globalAlpha=(.25+.75*z)*(z>.78?Math.max(.08,1-(z-.78)*4.4):1);g.lineWidth=.8+z;g.stroke();g.globalAlpha=1}};
+  const tick=now=>{requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;if(!inPaper()||scrollY>c.clientHeight)return;t+=dt;drawWave()};
+  if(!RM)requestAnimationFrame(tick);else $$('#doc svg').forEach(s=>s.pauseAnimations?.());
+  addEventListener('resize',()=>drawWave());addEventListener('beforeprint',()=>drawWave())}
+
+const keep=[...F,yr],hot=window.claude?.hot;hot?.snapshot?.(()=>({v:keep.map(e=>e.value)}));
+const start=d=>{d?.v?.forEach((x,k)=>{if(keep[k])keep[k].value=x});read();curve();go(true)};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
