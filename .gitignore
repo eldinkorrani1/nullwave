@@ -1,0 +1,8 @@
+.claude/
+.env*
+*.key
+*.pem
+*wallet*.json
+*seed*
+node_modules/
+Thumbs.db
