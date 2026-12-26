@@ -1,3 +1,4 @@
+import {openTraining,category} from './training.js';
 import {model} from './model.js';
 const $=id=>document.getElementById(id);
 const view=model($('model'));
@@ -8,7 +9,7 @@ const line=(key,val)=>`<div class="line"><span>${key}</span><strong>${val}</stro
 const tabs=(items,id,selected,label)=>`<div class="tabs" role="group" aria-label="${label}">${items.map((t,i)=>`<button data-${id}="${i}" aria-pressed="${selected===i}">${t}</button>`).join('')}</div>`;
 const select=(id,label,list,n)=>`<label class="field">${label}<select id="${id}">${list.map((s,i)=>`<option value="${i}" ${n===i?'selected':''}>${s}</option>`).join('')}</select></label>`;
 const intro=(k,h,p)=>`<div class="intro"><div class="eyebrow"><i></i>${k}</div><h1>${h}</h1><p>${p}</p></div>`;
-const titles={brain:'AI Brain',network:'3D network',wallet:'Wallet simulator',research:'Research Lab',progress:'Development progress'};
+const titles={learn:'Train the AI Brain',brain:'AI Brain',network:'3D network',wallet:'Wallet simulator',research:'Research Lab',progress:'Development progress'};
 const note='All examples run in this browser. No real coins or keys.';
 let page,stage=0,mode=0,example=0,account=0,filter=0,phase=0,receiptView=0;
 const accounts=['Account A','Account B'],labels=['North Grid','City Energy','Sun Power'];
@@ -63,8 +64,8 @@ function publicRecord(){
 }
 function showMemory(message=''){
   const value=recall();
-  return tabs(['Reasoning','Memory'],'mode',1,'Brain experiment')+
-    '<p class="hint">Save a sample bill label, reload it and switch accounts. Only this label is stored on your device.</p>'+
+  return tabs(['Reasoning','Memory','Train'],'mode',1,'Brain experiment')+
+    '<p class="hint">Save a sample bill label, reload it and switch accounts. This memory experiment saves one label per account on your device.</p>'+
     select('account','Sample account',accounts,account)+line('Remembered label',value||'None')+
     select('label','Electricity bill label',labels,Math.max(0,labels.indexOf(value)))+
     '<div class="row">'+go('Save label','save')+go('Reload memory','reload','outline')+go('Forget','forget','text')+'</div>'+
@@ -76,7 +77,7 @@ function drawScene(msg=''){
   $('subtitle').textContent=net?'Trace a simulated transfer across 38 peers, from the first relay to a shared record.':'Follow a sample payment decision or test what an assistant could remember between sessions.';
   const names=net?networkStages:stages,[title,body]=(net?networkSteps():brainSteps())[stage];
   const input=net?'<div class="twos"><h2>Payment route</h2>'+go('Restart','restart','text')+'</div><p>'+(wallet.last?'Following demo payment #'+wallet.count+' from your wallet.':'Using a sample transfer. Try the wallet to create your own.')+'</p>':
-    tabs(['Reasoning','Memory'],'mode',0,'Brain experiment')+select('scenario','Example request',samples.map(x=>x.name+' · '+x.amount+' coins'),example);
+    tabs(['Reasoning','Memory','Train'],'mode',0,'Brain experiment')+select('scenario','Example request',samples.map(x=>x.name+' · '+x.amount+' coins'),example);
   $('inspector').innerHTML=mem?showMemory(msg):input+
     '<div class="track" aria-label="Steps">'+names.map((n,i)=>`<button data-stage="${i}" aria-label="Step ${i+1} · ${n}" title="${n}" ${i===stage?'aria-current="step"':''} class="${i<=stage?'done':''}"></button>`).join('')+'</div>'+
     `<div class="focus" aria-live="polite"><div class="micro">0${stage+1} / 04   ·   ${names[stage]}</div><h2>${title}</h2><p>${body}</p></div>`+
@@ -95,7 +96,7 @@ function walletView(){
   <label for="limit" class="twos">Ask me above <output id="threshold">${w.limit} coins</output></label>
   <input id="limit" type="range" min="0" max="200" step="5" value="${w.limit}">
   <label class="row"><input type="checkbox" id="pause" ${w.paused?'checked':''}>Pause agents</label>
-  <div id="review" aria-live="polite" class="receipt"></div></div>
+  <div id="review" aria-live="polite" class="receipt"></div><div id="suggestion" class="hint"></div></div>
   <div class="panel"><div class="balance"><svg viewBox="0 0 170 140" aria-hidden="true">${Array.from({length:26},(_,i)=>`<ellipse cx="93" cy="70" rx="76" ry="36" transform="rotate(${i*5} 93 70)" fill="none" stroke="#432483" stroke-width=".85"/>`).join('')}</svg>
   <div class="micro">Demo balance</div><div class="num" id="balance">${money(w.balance)}</div>test coins</div><div id="receipt" class="receipt" aria-live="polite"></div></div></div>`;
   showReceipt();review();
@@ -106,6 +107,8 @@ function review(){
   const amount=$('amount').value;
   w.amount=amount;w.payee=Number($('payee').value);w.paused=$('pause').checked;w.limit=Number($('limit').value);
   $('threshold').textContent=w.limit+' coins';
+  $('suggestion').innerHTML=w.payee===0?
+    'North Grid bill · '+accounts[account]+' · '+category(account,'North Grid bill')+'<br>Labels never change approval rules.<br><a class="link" href="#learn">Train the classifier →</a>':'';
   if(!/^\d{1,5}(\.\d{1,2})?$/.test(amount)||Number(amount)<=0){
     $('review').innerHTML='<p>Enter a positive amount with up to two decimal places.</p>';return;
   }
@@ -158,7 +161,7 @@ function research(){
 const milestones=[
   ['Research','The draft describes intended behaviour. The simulations show examples of those decisions. The network has no live transactions.','Publish the assumptions, privacy boundaries and unresolved tradeoffs.','Research questions','#research'],
   ['Design','The draft names candidate technologies. The consensus rules, proof system, recovery process and initial allocation remain open.','Publish a full specification and responses to independent comments.','Network proposal','/#wp-network'],
-  ['Build','The browser simulations use fixed rules and synthetic data. They do not run the proposed payment protocol.','Demonstrate a complete transfer, rejection and recovery in a closed test environment.','Payment requirements','/#wp-payment'],
+  ['Build','A small classifier learns payment categories on this device. The wallet and network use synthetic data and fixed rules. The proposed payment protocol remains unbuilt.','Demonstrate a complete transfer, rejection and recovery in a closed test environment.','Payment requirements','/#wp-payment'],
   ['Public trial','A future test network would use valueless coins. No public trial is running.','Publish reproducible results for payment cost, privacy, failure recovery and node performance.','Review the test plan','/Nullwave-whitepaper.pdf#page=11'],
   ['Audit','Independent review would cover the implementation, assumptions and unresolved risks. No audit results are claimed.','Publish reviewer reports, fixes and repeat-test outcomes.','Risks and limits','/#wp-risks'],
   ['Decision','No date or coin sale has been announced. A launch decision depends on the evidence collected.','Review security, performance, operating costs and remaining concerns before deciding whether to launch.','Read the roadmap','/#wp-roadmap']
@@ -169,6 +172,7 @@ function progress(){
     '<div class="stages" role="group" aria-label="Development stage">'+milestones.map(([t],i)=>`<button data-phase="${i}" aria-pressed="${phase===i}">${t}</button>`).join('')+'</div>'+
     `<div class="panel info" aria-live="polite"><div><div class="status ${phase?'wait':''}">${phase?'Planned':'In progress'}</div><h2>${name}</h2><p>${desc}</p></div><div><div class="micro">Evidence needed</div><p style="margin-top:14px">${need}</p><a class="link" href="${url}">${link} ↗</a></div></div>
     <div class="evidence"><h2>Public materials</h2><p class="hint">December 2026 · Research draft 0.3</p><br>
+    <div class="line"><a href="#learn">Local classifier →</a><span>Working experiment</span></div>
     <div class="line"><a href="/#whitepaper">Web whitepaper ↗</a><span>Project proposal</span></div>
     <div class="line"><a href="/Nullwave-whitepaper.pdf">Illustrated PDF ↗</a><span>13 pages</span></div>
     <div class="line"><a href="https://github.com/eldinkorrani1/nullwave">Website source ↗</a><span>Public website and demos</span></div>
@@ -179,13 +183,14 @@ function route(){
   page=Object.hasOwn(titles,key)?key:'brain';
   document.title='Nullwave Lab | '+titles[page];
   document.querySelectorAll('nav a').forEach(el=>{
-    if(el.hash==='#'+page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+    if(el.hash==='#'+(page==='learn'?'brain':page))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
   });
   const scene=page==='brain'||page==='network';
   $('visual').hidden=!scene;$('content').hidden=scene;stage=0;
   if(scene)drawScene();
   else{
     view(page,0);
+    if(page==='learn')openTraining($('content'),account, next=>{account=next});
     if(page==='wallet')walletView();
     if(page==='research')research();
     if(page==='progress')progress();
@@ -197,6 +202,7 @@ $('lab').addEventListener('click',e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
   const d=btn.dataset,focus=btn.matches(':focus-visible');
+  if(d.mode==='2'){location.hash='learn';return}
   if(d.mode!==undefined){mode=+d.mode;stage=0;drawScene()}
   if(d.stage!==undefined){stage=+d.stage;drawScene()}
   if(d.receipt!==undefined){receiptView=+d.receipt;showReceipt()}
@@ -210,9 +216,10 @@ $('lab').addEventListener('click',e=>{
     case 'save':remember($('label').value);drawScene('Label saved for '+accounts[account]+'.');break;
     case 'forget':remember(null);drawScene('Label removed for '+accounts[account]+'.');break;
     case 'reload':drawScene(recall()?'Restored the saved label.':'No saved label for this account.');break;
+    case 'bill':
     case 'try':
-      wallet.payee=example;
-      wallet.amount=String(samples[example].amount);
+      wallet.payee=d.action==='bill'?0:example;
+      wallet.amount=String(samples[wallet.payee].amount);
       location.hash='wallet';
       break;
     case 'reset':wallet=initial();receiptView=0;walletView();break;
@@ -222,7 +229,8 @@ $('lab').addEventListener('click',e=>{
     case 'decline':wallet.pending=null;$('review').innerHTML='<p>Declined. The demo balance is unchanged.</p>'+go('New payment','again','text');break;
   }
   if(focus&&!btn.isConnected){
-    const [k,v]=Object.entries(d)[0];
+    const [k,v]=Object.entries(d)[0]||[];
+    if(!k)return;
     const target=$('lab').querySelector('[data-'+k+'="'+v+'"]')||$('lab').querySelector(page==='wallet'?'#review button':'#inspector .actions .go,#inspector select');
     target?.focus({preventScroll:true});
   }
