@@ -161,8 +161,8 @@ function research(){
 const milestones=[
   ['Research','The draft describes intended behaviour. The simulations show examples of those decisions. The network has no live transactions.','Publish the assumptions, privacy boundaries and unresolved tradeoffs.','Research questions','#research'],
   ['Design','The draft names candidate technologies. The consensus rules, proof system, recovery process and initial allocation remain open.','Publish a full specification and responses to independent comments.','Network proposal','/#wp-network'],
-  ['Build','A small classifier learns payment categories on this device. The wallet and network use synthetic data and fixed rules. The proposed payment protocol remains unbuilt.','Demonstrate a complete transfer, rejection and recovery in a closed test environment.','Payment requirements','/#wp-payment'],
-  ['Public trial','A future test network would use valueless coins. No public trial is running.','Publish reproducible results for payment cost, privacy, failure recovery and node performance.','Review the test plan','/Nullwave-whitepaper.pdf#page=11'],
+  ['Build','A small classifier learns payment categories on this device. In this Lab, the wallet and network use synthetic data and fixed rules. An early payment system runs in the separate Windows test app, which has not been audited.','Demonstrate a complete transfer, rejection and recovery in a closed test environment.','Payment requirements','/#wp-payment'],
+  ['Public trial','An early test network with valueless coins is open. No results have been published yet.','Publish reproducible results for payment cost, privacy, failure recovery and node performance.','Review the test plan','/Nullwave-whitepaper.pdf#page=11'],
   ['Audit','Independent review would cover the implementation, assumptions and unresolved risks. No audit results are claimed.','Publish reviewer reports, fixes and repeat-test outcomes.','Risks and limits','/#wp-risks'],
   ['Decision','No date or coin sale has been announced. A launch decision depends on the evidence collected.','Review security, performance, operating costs and remaining concerns before deciding whether to launch.','Read the roadmap','/#wp-roadmap']
 ];
@@ -170,7 +170,7 @@ function progress(){
   const [name,desc,need,link,url]=milestones[phase];
   $('content').innerHTML=intro('Current phase · Research','Development progress','Select a phase to inspect its requirements. The timeline reflects the public proposal, with no projected launch date.')+
     '<div class="stages" role="group" aria-label="Development stage">'+milestones.map(([t],i)=>`<button data-phase="${i}" aria-pressed="${phase===i}">${t}</button>`).join('')+'</div>'+
-    `<div class="panel info" aria-live="polite"><div><div class="status ${phase?'wait':''}">${phase?'Planned':'In progress'}</div><h2>${name}</h2><p>${desc}</p></div><div><div class="micro">Evidence needed</div><p style="margin-top:14px">${need}</p><a class="link" href="${url}">${link} ↗</a></div></div>
+    `<div class="panel info" aria-live="polite"><div><div class="status ${phase&&phase!==3?'wait':''}">${!phase?'In progress':phase===3?'Early version open':'Planned'}</div><h2>${name}</h2><p>${desc}</p></div><div><div class="micro">Evidence needed</div><p style="margin-top:14px">${need}</p><a class="link" href="${url}">${link} ↗</a></div></div>
     <div class="evidence"><h2>Public materials</h2><p class="hint">December 2026 · Research draft 0.3</p><br>
     <div class="line"><a href="#learn">Local classifier →</a><span>Working experiment</span></div>
     <div class="line"><a href="/#whitepaper">Web whitepaper ↗</a><span>Project proposal</span></div>

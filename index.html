@@ -36,7 +36,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 #private,#coin,#mind{--b:#ff5a43;--i:#1b0704;--a:#1b0704;--at:#fff1ec}
 #protected,#road,#cycles{--b:#e2f4f0;--i:#08282b;--a:#0b5a5c;--at:#fff}
 #shared,#paper,#build{--b:#c4b6ff;--i:#160f33;--a:#160f33;--at:#fff}
-#how,#play,#agents{--b:#06363a;--i:#e6f5f2;--a:#ff5a43;--at:#1b0704}
+#how,#play,#agents,#get{--b:#06363a;--i:#e6f5f2;--a:#ff5a43;--at:#1b0704}
 #faq{--b:#e2f4f0;--i:#08282b;--a:#0b5a5c;--at:#fff}
 h1,h2{font-family:var(--disp);font-weight:500;letter-spacing:-.025em;line-height:1.06;margin:0 0 .4em;font-size:clamp(32px,4.5vw,72px);text-wrap:balance}
 .w{display:inline-block}
@@ -103,6 +103,16 @@ input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--a)}
 .chain{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;min-height:44px}
 .chain li{font-size:16px;font-weight:600;padding:8px 14px;border-radius:99px;background:rgba(8,40,43,.09);transition:background .3s,color .3s}
 .chain .on{background:var(--a);color:var(--at)}
+/* download */
+#get .btn small{margin:0;white-space:nowrap;display:inline;font-weight:500;opacity:.8}
+.warn{list-style:none;margin:18px 0 10px;padding:0;max-width:520px;font-size:16px}
+.warn li{padding:7px 0 7px 26px;position:relative}.warn li::before{content:"";position:absolute;left:3px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--a)}
+#dl{flex-wrap:wrap;column-gap:8px}
+#get details{border-color:rgba(143,240,224,.28);max-width:540px}#get summary{font-size:17px;padding-block:12px}#get summary::after{top:19px}
+#get details ol{margin:0 0 14px;padding-left:22px;font-size:16px}#get details li{margin-bottom:6px}#get details p{font-size:16px;margin-bottom:12px}
+.sum512{display:block;font:14px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#081517;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+#pickl{display:inline-flex;max-width:none;cursor:pointer}#pick{position:absolute;width:1px;height:1px;opacity:0}#pick:focus-visible+#pickl{outline:3px solid #fff;outline-offset:3px}
+#res{font-weight:600;min-height:1.5em;margin-top:12px!important}#res.ok{color:#7ee2a0}#res.no{color:#ff9d8d}
 /* agents */
 .panel{background:#e2f4f0;color:#08282b;border-radius:22px;padding:18px 22px;max-width:500px;--a:#0b5a5c;--at:#fff}
 .panel label{max-width:none}.panel label span{width:auto}
@@ -200,12 +210,12 @@ body[data-view=paper] #site,body[data-view=paper] #sky,body:not([data-view=paper
 <div id="bar" aria-hidden="true"></div>
 <header>
   <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="13"/><path d="M3.5 16c3-7 5.500-7 8.300 0s5.500 7 8.300 0 5.400-7 8.400 0"/></svg>Nullwave</a>
-  <nav aria-label="Main"><a href="#how">How it works</a><a href="#build">What we build</a><a href="#mind">The AI</a><a href="#coin">The coin</a><a href="#road">Roadmap</a><a href="#faq">Questions</a><a class="k lab-nav" href="/lab.html">Lab <span aria-hidden="true">&#8599;</span></a><a class="k" href="#whitepaper">Whitepaper</a></nav>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#build">What we build</a><a href="#mind">The AI</a><a href="#coin">The coin</a><a href="#road">Roadmap</a><a href="#get">Download</a><a href="#faq">Questions</a><a class="k lab-nav" href="/lab.html">Lab <span aria-hidden="true">&#8599;</span></a><a class="k" href="#whitepaper">Whitepaper</a></nav>
 </header>
 <nav class="rail" id="rail" aria-label="Scenes"></nav>
 
 <main id="site">
-<section id="top"><div class="in"><h1>Money for after the quantum leap</h1><p>Nullwave is a proposed private currency. Explore how payments, post-quantum signatures and local AI could work together.</p><div class="row"><a class="btn" href="/lab.html">Explore the Lab &#8599;</a><a class="btn o" href="#whitepaper">Read the whitepaper</a></div></div></section>
+<section id="top"><div class="in"><h1>Money for after the quantum leap</h1><p>Nullwave is a proposed private currency. Explore how payments, post-quantum signatures and local AI could work together.</p><div class="row"><a class="btn" href="#get">Try the test app</a><a class="btn o" href="/lab.html">Explore the Lab &#8599;</a></div></div></section>
 
 <section id="private"><div class="in"><h2>Nobody else's business</h2><p>On most blockchains, anyone can look up a payment. Here, hiding the details is where the design starts.</p>
   <div class="rcpt"><dl id="rc"><dt>From</dt><dd>You</dd><dt>To</dt><dd>Maya</dd><dt>For</dt><dd>Dinner on Friday</dd><dt>Amount</dt><dd class="amt">25.00</dd></dl></div>
@@ -250,7 +260,14 @@ body[data-view=paper] #site,body[data-view=paper] #sky,body:not([data-view=paper
   <p>The proposal is a limit of 100 million coins, released more slowly every year. None are set aside for founders.</p></div></section>
 
 <section id="road"><div class="in"><h2>One careful step at a time</h2>
-  <ol class="stages"><li class="now"><b>Research <span>We are here</span></b>Study what exists and write down what must be true.</li><li><b>Design</b>Specify every part and invite criticism.</li><li><b>Build</b>Network, wallet, private payments and local agents.</li><li><b>Test</b>A public trial with coins that have no value.</li><li><b>Audit, then decide</b>Independent experts review it before any launch.</li></ol><div><a class="lab-link" href="/lab.html#progress">View development progress <span aria-hidden="true">&#8599;</span></a></div></div></section>
+  <ol class="stages"><li class="now"><b>Research <span>We are here</span></b>Study what exists and write down what must be true.</li><li><b>Design</b>Specify every part and invite criticism.</li><li><b>Build</b>Network, wallet, private payments and local agents.</li><li><b>Test</b>A public trial with coins that have no value. An early version is open now.</li><li><b>Audit, then decide</b>Independent experts review it before any launch.</li></ol><div><a class="lab-link" href="/lab.html#progress">View development progress <span aria-hidden="true">&#8599;</span></a></div></div></section>
+
+<section id="get"><div class="in"><h2>Try the test network</h2><p>The first Nullwave app for Windows. Make a wallet, mine test coins, send a private payment, and try to break it.</p>
+  <div class="row"><a class="btn" id="dl" href="/downloads/nullwave-testnet-windows.zip" download>Download for Windows <small>ZIP, 4.3 MB</small></a></div>
+  <ul class="warn"><li>Test coins have no value, and nobody may sell them to you.</li><li>The app has not been audited. Never use it for real money.</li><li>Windows will warn you, because the app isn't signed yet. Check your download first.</li></ul>
+  <details><summary>How to start</summary><ol><li>Unpack the whole ZIP file into a folder. You need Windows 10 or 11.</li><li>Double-click "Start Nullwave Testnet". If Windows warns you and your download is genuine, choose "More info", then "Run anyway".</li><li>Your browser opens. Choose "New wallet" and pick a password.</li><li>Write down the three backup shares. Any two restore your wallet.</li><li>Wait for "connected nodes", then choose "Start mining" to earn test coins.</li></ol></details>
+  <details><summary>Check that your download is genuine</summary><p>Choose the ZIP you downloaded. It is checked in your browser and never uploaded.</p><input type="file" id="pick" accept=".zip"><label class="btn o" id="pickl" for="pick">Check my ZIP file</label><p id="res" role="status"></p><p>Or compare its SHA-512 code yourself:</p><code class="sum512" id="sum">D1E1EFD0E4FEC5E4369263570E5E304F3F95FD93069718F6089C75056C8693BEE3017F0B726F2AEACECB60407BD8F9B3E66022018D6072633A343115049E42C5</code></details>
+  <details><summary>What others can see</summary><p>Computers you connect to can see your internet address. Private payments hide the amount and both people. Public payments, mining rewards, stake, tokens and contracts are visible to everyone. The test network may restart from zero at any time.</p></details></div></section>
 
 <section id="paper"><div class="in"><h2>The whole idea, written down</h2><p>The whitepaper explains the goals, the payments, the AI agents, the coin, the plan and the risks in plain language.</p><div class="row"><a class="btn pdf" href="/Nullwave-whitepaper.pdf" download="Nullwave_Whitepaper.pdf">Download PDF<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="btn o" href="#whitepaper">Read online</a></div></div></section>
 
@@ -261,10 +278,10 @@ body[data-view=paper] #site,body[data-view=paper] #sky,body:not([data-view=paper
   <button class="btn go" id="mix" type="button">Surprise me</button></div></section>
 
 <section id="faq"><div class="in"><h2>Good questions</h2>
-  <details open><summary>Can I buy Nullwave?</summary><p>No. There is no coin, no presale and no waiting list. If someone offers you one, it isn't ours.</p></details>
+  <details open><summary>Can I buy Nullwave?</summary><p>No. Test coins are free and have no value. There is no presale and no waiting list. If someone offers to sell you Nullwave, it isn't ours.</p></details>
   <details><summary>Is it unhackable?</summary><p>No, and be careful of any project that says so. The aim is that one failure alone is not enough to lose your money.</p></details>
   <details><summary>Will payments be completely anonymous?</summary><p>The design hides names, amounts and balances. Some traces, such as when a payment was sent, are harder to hide, and the whitepaper says so.</p></details>
-  <details><summary>Does it run today?</summary><p>Not yet. Nullwave is at the research stage, and everything here describes what we intend to build.</p></details>
+  <details><summary>Does it run today?</summary><p>Only as an early test network, with <a href="#get">an app for Windows</a>. It has not been audited, and it may restart from zero. The AI agents and much of this site describe what we intend to build.</p></details>
   <details><summary>Can the AI agents spend my money?</summary><p>Only on jobs you allow in advance, up to a limit you set. They can't raise that limit, and you can pause them at any time.</p></details>
   <details><summary>Can the AI change itself?</summary><p>It is planned to learn and suggest improvements, test them in a sealed sandbox, and keep only what passes. It can't change its own limits or the tests that judge it.</p></details>
   <details><summary>Will the code be public?</summary><p>That is the plan. People should be able to check the code before they trust it with money.</p></details>
@@ -274,7 +291,7 @@ body[data-view=paper] #site,body[data-view=paper] #sky,body:not([data-view=paper
 </main>
 
 <div id="doc">
-<div class="cover"><canvas id="wave" aria-hidden="true"></canvas><div><h1>Nullwave: private money for the quantum era</h1><p>Whitepaper, draft 0.3, December 2026. A research proposal. No network is running and no coin is for sale.</p><div class="row"><a class="btn pdf" href="/Nullwave-whitepaper.pdf" download="Nullwave_Whitepaper.pdf">Download PDF<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><small>Illustrated edition · 13 pages</small></div></div></div>
+<div class="cover"><canvas id="wave" aria-hidden="true"></canvas><div><h1>Nullwave: private money for the quantum era</h1><p>Whitepaper, draft 0.3, December 2026. A research proposal. Only an early test network is running, and no coin is for sale.</p><div class="row"><a class="btn pdf" href="/Nullwave-whitepaper.pdf" download="Nullwave_Whitepaper.pdf">Download PDF<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><small>Illustrated edition · 13 pages</small></div></div></div>
 <div class="sheet">
 <nav class="toc" id="toc" aria-label="Whitepaper contents"></nav>
 <article>
@@ -303,7 +320,7 @@ body[data-view=paper] #site,body[data-view=paper] #sky,body:not([data-view=paper
 <tr><td><b>Local AI agents</b></td><td>Helpers on the owner's device that watch, warn and handle routine jobs within fixed limits.</td></tr>
 <tr><td><b>Explorer</b></td><td>A public window that shows the total supply is correct without showing anyone's payments.</td></tr>
 <tr><td><b>Toolkit</b></td><td>Open tools for developers who want to build shops, apps and services on Nullwave.</td></tr>
-</tbody></table><p>All five are planned. None of them is ready to use.</p></section>
+</tbody></table><p>An early test version of the network and wallet can be tried. None of the five is ready for real money.</p></section>
 
 <section id="wp-payment" data-t="How payments work"><h2>A payment is checked without being read</h2>
 <p>Think of each amount of money as a sealed envelope. The network stores the sealed envelopes. Only the owner can open one or spend what is inside.</p>
@@ -453,6 +470,10 @@ const stair=make(i=>{
   if(i%7===0){const a=R()*T;return[.07*cos(a),R()*2-1,.07*sin(a)]}
   const n=Math.floor(R()*30),a=n*.42+R()*.36,r=.1+R()*.72,y=-1+n/14.7;
   return i%3===0?[.82*cos(a),y+R()*.07,.82*sin(a)]:[r*cos(a),y+(R()<.5?0:.07),r*sin(a)]});
+const arrow=make(i=>{const k=R(),z=(R()-.5)*.26,e=R()<.5?-1:1;
+  if(k<.3)return R()<.5?[e*.2,.95-R()*.85,z]:[(R()-.5)*.4,.95-R()*.85,(R()<.5?-1:1)*.13];
+  if(k<.66){const t=R(),y=.12-t*.62,w=.56*(1-t);return R()<.45?[e*w,y,z]:[(R()*2-1)*w,y,(R()<.5?-1:1)*.13]}
+  const t=R();return t<.5?blob([(R()*2-1)*.86,-.86,0],.085):blob([e*.86,-.86+R()*.44,0],.085)});
 const book=make(i=>{
   const L=9,n=i%L,th=.16+n/(L-1)*(Math.PI-.32),u=R(),edge=R()<.16,row=Math.floor(R()*13);
   const v=edge?(R()<.5?-1:1):-.8+row/12*1.6,w=edge?u:.12+u*.76*(row%4===3?.6:1),b=.26*sin(w*Math.PI)*cos(th);
@@ -513,7 +534,7 @@ bend();
 
 const D0=['#5fd8c6','#ff5a43','#e6f5f2'],D1=['#1b0704','#fff1ec','#1b0704'],D2=['#0b5a5c','#ff5a43','#08282b'],D3=['#1d1445','#ffffff','#160f33'],D4=['#8ff0e0','#ff5a43','#e6f5f2'];
 // shape, colours, spin speed (0 = gentle sway), tilt, orbit speed
-const SC=[[orb,D0,.16,-.42],[vault,D1,.16,-.42],[knot,D2,.16,-.42],[weave,D3,.16,-.42],[helix,D4,.4,-.2],[hole,D0,0,-.2,1],[globe,D3,0,-.12],[brain,D1,0,-.14],[forever,D0,0,-.35,0,.2],[GYRO[0],D2,.22,-.3],[team,D4,0,-.34,-1],[coin,D1,.55,-.12],[stair,D2,.22,-.4],[book,D3,0,-.55],[own,D4,.16,-.42],[ask,D2,0,0],[drop,D0,.16,-.42]]
+const SC=[[orb,D0,.16,-.42],[vault,D1,.16,-.42],[knot,D2,.16,-.42],[weave,D3,.16,-.42],[helix,D4,.4,-.2],[hole,D0,0,-.2,1],[globe,D3,0,-.12],[brain,D1,0,-.14],[forever,D0,0,-.35,0,.2],[GYRO[0],D2,.22,-.3],[team,D4,0,-.34,-1],[coin,D1,.55,-.12],[stair,D2,.22,-.4],[arrow,D4,0,-.12],[book,D3,0,-.55],[own,D4,.16,-.42],[ask,D2,0,0],[drop,D0,.16,-.42]]
   .map(([s,c,spin,tilt,kep=0,dim=1])=>({s,c:c.slice(0,2).map(rgb),ink:c[2],spin,tilt,kep,dim}));
 const OWN=SC.findIndex(s=>s.s===own),BUILD=SC.findIndex(s=>s.s===globe);
 const CYC=SC.findIndex(s=>s.s===GYRO[0]);
@@ -730,6 +751,12 @@ const rules=()=>{const L=+lim.value;$('#limo').textContent=L;
     const[c,w]=halted?['ask','Paused']:!v?['no','Blocked']:v<=L?['','Done for you']:['ask','Asks you'];return`<li>${t}<em class="${c}">${w}</em></li>`}).join('')};
 lim.addEventListener('input',rules);
 $('#halt').addEventListener('click',e=>{halted=!halted;e.currentTarget.setAttribute('aria-pressed',halted);e.currentTarget.textContent=halted?'Let agents continue':'Pause all agents';rules()});
+
+/* ---- check a downloaded file against the published code ---- */
+$('#pick').addEventListener('change',async e=>{const f=e.target.files[0],o=$('#res');if(!f)return;o.className='';o.textContent='Checking…';
+  try{const h=[...new Uint8Array(await crypto.subtle.digest('SHA-512',await f.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase(),ok=h===$('#sum').textContent.trim();
+    o.className=ok?'ok':'no';o.textContent=ok?'Genuine: this file matches the one we published.':'Not a match. Do not open this file. Delete it and download it again from this page.'}
+  catch{o.className='no';o.textContent='Your browser could not check this file. Compare the code below instead.'}e.target.value=''});
 
 /* ---- cards lean towards the pointer ---- */
 if(!RM&&matchMedia('(hover:hover)').matches)$$('.rcpt,.panel').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*6}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
