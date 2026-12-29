@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#081517">
 <meta property="og:title" content="Nullwave | Private money for the quantum era">
 <meta property="og:description" content="Explore the research, try a simulated payment and follow it across a 3D network.">
-<meta name="claude:search" content="An animated, futuristic website and whitepaper for Nullwave, a private digital currency in development. Thousands of particles morph through more than a dozen sculptures, from a ringed planet to a black hole, robot, brain, coin and book, as the visitor scrolls flat fields of dark teal, coral, ice and lilac. Visitors hide a sample receipt, browse five planned products, watch a signal travel through a 13-step AI workflow and five learning cycles, set limits for simulated local AI agents, move a supply slider, bend their own form, read questions and answers, and open an illustrated crypto whitepaper.">
+<meta name="claude:search" content="An animated, futuristic website and whitepaper for Nullwave, a private digital currency in development. Thousands of particles morph through more than a dozen sculptures, from a ringed planet to a black hole, robot, brain, coin and book, as the visitor scrolls flat fields of dark teal, coral, ice and lilac. Visitors hide a sample receipt, browse five planned products, download a Windows test wallet and a USB stick wallet, watch a guided video, watch a signal travel through a 13-step AI workflow and five learning cycles, set limits for simulated local AI agents, move a supply slider, bend their own form, read questions and answers, and open an illustrated crypto whitepaper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,8 +32,8 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 #site>section{min-height:100vh;min-height:100svh;background:var(--b);color:var(--i);display:flex;align-items:center;padding:104px max(6vw,20px) 64px}
 .in{--cut:-24px;-webkit-mask-image:linear-gradient(transparent var(--cut),#000 calc(var(--cut) + 24px));mask-image:linear-gradient(transparent var(--cut),#000 calc(var(--cut) + 24px));margin-block:-8px;padding:8px;position:relative;z-index:2;width:min(46%,640px)}
 #site>section:nth-of-type(even) .in{margin-left:auto}
-#top,#why,#end,#loop{--b:#081517;--i:#e6f5f2;--a:#ff5a43;--at:#1b0704}
-#private,#coin,#mind{--b:#ff5a43;--i:#1b0704;--a:#1b0704;--at:#fff1ec}
+#top,#why,#end,#loop,#film{--b:#081517;--i:#e6f5f2;--a:#ff5a43;--at:#1b0704}
+#private,#coin,#mind,#stick{--b:#ff5a43;--i:#1b0704;--a:#1b0704;--at:#fff1ec}
 #protected,#road,#cycles{--b:#e2f4f0;--i:#08282b;--a:#0b5a5c;--at:#fff}
 #shared,#paper,#build{--b:#c4b6ff;--i:#160f33;--a:#160f33;--at:#fff}
 #how,#play,#agents,#get{--b:#06363a;--i:#e6f5f2;--a:#ff5a43;--at:#1b0704}
@@ -104,15 +104,20 @@ input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--a)}
 .chain li{font-size:16px;font-weight:600;padding:8px 14px;border-radius:99px;background:rgba(8,40,43,.09);transition:background .3s,color .3s}
 .chain .on{background:var(--a);color:var(--at)}
 /* download */
-#get .btn small{margin:0;white-space:nowrap;display:inline;font-weight:500;opacity:.8}
+#site .dl .btn small{margin:0;white-space:nowrap;display:inline;font-weight:500;opacity:.8}
 .warn{list-style:none;margin:18px 0 10px;padding:0;max-width:520px;font-size:16px}
 .warn li{padding:7px 0 7px 26px;position:relative}.warn li::before{content:"";position:absolute;left:3px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--a)}
-#dl{flex-wrap:wrap;column-gap:8px}
-#get details{border-color:rgba(143,240,224,.28);max-width:540px}#get summary{font-size:17px;padding-block:12px}#get summary::after{top:19px}
-#get details ol{margin:0 0 14px;padding-left:22px;font-size:16px}#get details li{margin-bottom:6px}#get details p{font-size:16px;margin-bottom:12px}
-.sum512{display:block;font:14px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#081517;border-radius:12px;padding:12px 14px;margin-bottom:12px}
-#pickl{display:inline-flex;max-width:none;cursor:pointer}#pick{position:absolute;width:1px;height:1px;opacity:0}#pick:focus-visible+#pickl{outline:3px solid #fff;outline-offset:3px}
-#res{font-weight:600;min-height:1.5em;margin-top:12px!important}#res.ok{color:#7ee2a0}#res.no{color:#ff9d8d}
+.dl .btn{flex-wrap:wrap;column-gap:8px}
+.dl details{border-color:color-mix(in srgb,var(--i) 25%,transparent);max-width:540px}.dl summary{font-size:17px;padding-block:12px}.dl summary::after{top:19px}
+.dl details ol{margin:0 0 14px;padding-left:22px;font-size:16px}.dl details li{margin-bottom:6px}.dl details p{font-size:16px;margin-bottom:12px}
+.sum512{display:block;font:14px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#081517;color:#e6f5f2;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.pickl{display:inline-flex;max-width:none;cursor:pointer}.pick{position:absolute;width:1px;height:1px;opacity:0}.pick:focus-visible+.pickl{outline:3px solid currentColor;outline-offset:3px}
+.res{font-weight:600;min-height:1.5em;margin-top:12px!important}.res.ok{color:#7ee2a0}.res.no{color:#ff9d8d}#stick .res.ok,#stick .res.no{color:inherit}
+#part{min-height:92px;max-width:480px}#part b{display:block;font:500 21px/1.3 var(--disp);margin-bottom:4px}#stick .tabs{margin-bottom:14px}
+#film .lhead{align-items:center}#film .lhead p{margin:0 0 14px}
+#mov{display:block;width:100%;max-width:940px;aspect-ratio:16/9;margin:0 auto;border-radius:20px;background:#0d2124}
+#chap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 0;padding:0;max-width:1000px;list-style:none}
+#chap button{font-size:15px;font-weight:600;min-height:44px;padding:8px 15px;border:0;border-radius:99px;background:rgba(143,240,224,.12);color:inherit;cursor:pointer;transition:background .3s,color .3s}#chap button:hover{background:rgba(143,240,224,.24)}#chap .on{background:#ff5a43;color:#1b0704}
 /* agents */
 .panel{background:#e2f4f0;color:#08282b;border-radius:22px;padding:18px 22px;max-width:500px;--a:#0b5a5c;--at:#fff}
 .panel label{max-width:none}.panel label span{width:auto}
@@ -124,7 +129,7 @@ input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--a)}
 .panel .btn{min-height:46px;padding:9px 22px;font-size:16px}
 .rcpt,.panel{transition:transform .25s ease-out;will-change:transform}
 /* scene rail */
-.rail{position:fixed;z-index:3;right:14px;top:50%;transform:translateY(-50%);display:grid;gap:12px;color:var(--mid,#e6f5f2)}
+.rail{position:fixed;z-index:3;right:14px;top:50%;transform:translateY(-50%);display:grid;gap:7px;color:var(--mid,#e6f5f2)}
 .rail a{display:flex;align-items:center;justify-content:flex-end;height:26px;width:26px;position:relative;text-decoration:none}
 .rail a::before{content:"";width:8px;height:8px;border-radius:9px;border:2px solid;transition:height .3s,background .3s}
 .rail a.on::before{height:22px;background:currentColor}
@@ -189,7 +194,7 @@ body[data-view=paper] #site,body[data-view=paper] #sky,body:not([data-view=paper
   .in,#site>section:nth-of-type(even) .in{width:100%;margin:0}
   #site h1,#site h2{font-size:clamp(31px,8.2vw,62px)}
 }
-@media(max-aspect-ratio:115/100){#site>#loop{padding-top:104px;align-items:center}.lhead{grid-template-columns:minmax(0,1fr)}#site .lhead h2{font-size:clamp(28px,6.4vw,46px)}#loop{padding-bottom:64px}}
+@media(max-aspect-ratio:115/100){#site>#loop,#site>#film{padding-top:104px;align-items:center}.lhead{grid-template-columns:minmax(0,1fr)}#site .lhead h2{font-size:clamp(28px,6.4vw,46px)}#loop{padding-bottom:64px}}
 @media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}.toc{position:static;columns:2;display:block}.toc a{display:block}}
 @media screen and (max-width:600px){figure svg:not(.flow) text{font-size:28px}}
 @media(max-width:1000px){header nav a:not(.k),.rail{display:none}}
@@ -262,13 +267,25 @@ body[data-view=paper] #site,body[data-view=paper] #sky,body:not([data-view=paper
 <section id="road"><div class="in"><h2>One careful step at a time</h2>
   <ol class="stages"><li class="now"><b>Research <span>We are here</span></b>Study what exists and write down what must be true.</li><li><b>Design</b>Specify every part and invite criticism.</li><li><b>Build</b>Network, wallet, private payments and local agents.</li><li><b>Test</b>A public trial with coins that have no value. An early version is open now.</li><li><b>Audit, then decide</b>Independent experts review it before any launch.</li></ol><div><a class="lab-link" href="/lab.html#progress">View development progress <span aria-hidden="true">&#8599;</span></a></div></div></section>
 
-<section id="get"><div class="in"><h2>Try the test network</h2><p>The first Nullwave app for Windows. Make a wallet, mine test coins, send a private payment, and try to break it.</p>
-  <div class="row"><a class="btn" id="dl" href="/downloads/nullwave-testnet-windows.zip" download>Download for Windows <small>ZIP, 4.3 MB</small></a></div>
-  <small>Updated 28 December 2026, with clearer staking, mining and balances.</small>
+<section id="get"><div class="in dl"><h2>Try the test network</h2><p>The first Nullwave app for Windows. Make a wallet, mine test coins, send a private payment, and try to break it.</p>
+  <div class="row"><a class="btn" id="dl" href="/downloads/nullwave-testnet-windows.zip" download>Download for Windows <small>ZIP, 4.1 MB</small></a></div>
+  <small>Updated 29 December 2026, with staking in levels.</small>
   <ul class="warn"><li>Test coins have no value, and nobody may sell them to you.</li><li>The app has not been audited. Never use it for real money.</li><li>Windows will warn you, because the app isn't signed yet. Check your download first.</li></ul>
   <details><summary>How to start</summary><ol><li>Unpack the whole ZIP file into a folder. You need Windows 10 or 11.</li><li>Double-click "Start Nullwave Testnet". If Windows warns you and your download is genuine, choose "More info", then "Run anyway".</li><li>Your browser opens. Choose "New wallet" and pick a password.</li><li>Write down the three backup shares. Any two restore your wallet.</li><li>Wait for "connected nodes", then choose "Start mining" to earn test coins.</li></ol><p>Updating? Close the old app, unpack the new ZIP and start it. It finds your existing wallet, but keep your backup shares safe first.</p></details>
-  <details><summary>Check that your download is genuine</summary><p>Choose the ZIP you downloaded. It is checked in your browser and never uploaded.</p><input type="file" id="pick" accept=".zip"><label class="btn o" id="pickl" for="pick">Check my ZIP file</label><p id="res" role="status"></p><p>Or compare its SHA-512 code yourself:</p><code class="sum512" id="sum" data-old="D1E1EFD0E4FEC5E4369263570E5E304F3F95FD93069718F6089C75056C8693BEE3017F0B726F2AEACECB60407BD8F9B3E66022018D6072633A343115049E42C5">DF0C629800181D2FEFED0EA0E8B4CBACC6D76F827E818D2F1CDA0400972432C0E7F4E401740ADAC510BF34FA6D5FCA49DC380224EB14A1E221AAC96156BDAF0D</code></details>
+  <details><summary>Check that your download is genuine</summary><p>Choose the ZIP you downloaded. It is checked in your browser and never uploaded.</p><input type="file" id="pick" class="pick" data-n="" accept=".zip"><label class="btn o pickl" for="pick">Check my ZIP file</label><p id="res" class="res" role="status"></p><p>Or compare its SHA-512 code yourself:</p><code class="sum512" id="sum" data-old="D1E1EFD0E4FEC5E4369263570E5E304F3F95FD93069718F6089C75056C8693BEE3017F0B726F2AEACECB60407BD8F9B3E66022018D6072633A343115049E42C5 DF0C629800181D2FEFED0EA0E8B4CBACC6D76F827E818D2F1CDA0400972432C0E7F4E401740ADAC510BF34FA6D5FCA49DC380224EB14A1E221AAC96156BDAF0D">B409099B04D3A8C33768100FEA34884A5F70AF40566AEE27C2EF7B29A2F4DCB74520EA17398AB1A49D0899DB5303059250828E20218469720E5D40FBFFFCFEDC</code></details>
   <details><summary>What others can see</summary><p>Computers you connect to can see your internet address. Private payments hide the amount and both people. Public payments, mining rewards, stake, tokens and contracts are visible to everyone. The test network may restart from zero at any time.</p></details></div></section>
+
+<section id="stick"><div class="in dl"><h2>A safe on a USB stick</h2><p>Turn an ordinary USB stick into a second wallet that starts a computer by itself. It keeps your test coins apart from your main wallet and can pay without internet.</p>
+  <div class="row"><a class="btn" id="dl2" href="/downloads/nullwave-usb-stick-windows.zip" download>Download for Windows <small>ZIP, 3.2 MB</small></a><a class="btn o" href="#film">Watch the video</a><a class="btn o" href="/downloads/Nullwave-USB-Stick.pdf" target="_blank" rel="noopener">Read the guide <small>PDF</small></a></div>
+  <ul class="warn"><li><b>Everything on the stick will be erased.</b> Copy your files to another place first.</li><li>Test coins only. The software has not been audited, and the stick has been started on one real computer so far.</li><li>The first time, it downloads Debian Linux (3.6 GB) from debian.org. You need 8 GB of free space.</li></ul>
+  <div class="tabs" id="ptabs" role="tablist" aria-label="Parts of the stick"></div><div id="part" role="tabpanel"></div>
+  <details><summary>How to make one</summary><ol><li>You need a stick with 8 GB or more, Windows 10 or 11, and administrator rights. Unplug other USB drives.</li><li>Unpack the ZIP file and double-click "Prepare USB stick". Type Y to download Debian Linux.</li><li>Choose your stick by its number, check its name and size, then type ERASE and that number.</li><li>Wait until it says "The stick is ready". This takes 5 to 20 minutes.</li><li>Shut the computer down, plug the stick in, turn it on and press the start menu key again and again. It is often F12, F11, F9, F8 or Esc.</li><li>Write both passwords and the three backup shares on paper. Nobody can reset them.</li></ol><p>It needs an Intel or AMD processor. Macs with Apple processors and phones don't work.</p></details>
+  <details><summary>Paying without internet</summary><p>The stick carries your payment to a computer that mines or is online, and brings the block back.</p><p><b>Until a block contains the payment, it isn't safe.</b> Without a connection, nobody can check whether the same coins were promised twice. Hand over valuable things only when the payment is final, or to people you trust.</p></details>
+  <details><summary>Check that your download is genuine</summary><p>Choose the ZIP you downloaded. It is checked in your browser and never uploaded.</p><input type="file" id="pick2" class="pick" data-n="2" accept=".zip"><label class="btn o pickl" for="pick2">Check my ZIP file</label><p id="res2" class="res" role="status"></p><p>Or compare its SHA-512 code yourself:</p><code class="sum512" id="sum2" data-old="">9B2EF3B03ADC20CEDCD9B439D2E1AA07B3AFA05F672AE2AE13E9CBE9A635633A642652002B044899C5E4EAA43349995A29F6CDF597D48995DB8DD63471EA8A96</code></details></div></section>
+
+<section id="film"><div class="in wide"><div class="lhead"><h2>Watch the stick at work</h2><div><p>Prepare it, fill it, and pay with it, in six and a half minutes. With English captions.</p><a class="btn o" href="/downloads/Nullwave-USB-Stick.pdf" target="_blank" rel="noopener">Read the 10-page guide</a></div></div>
+  <video id="mov" controls playsinline preload="none" poster="/downloads/usb-stick-video.jpg" aria-label="How to use the Nullwave USB stick"><source src="/downloads/Nullwave-USB-Stick.mp4" type="video/mp4"><a href="/downloads/Nullwave-USB-Stick.mp4">Open the video</a></video>
+  <ol id="chap" aria-label="Chapters"></ol></div></section>
 
 <section id="paper"><div class="in"><h2>The whole idea, written down</h2><p>The whitepaper explains the goals, the payments, the AI agents, the coin, the plan and the risks in plain language.</p><div class="row"><a class="btn pdf" href="/Nullwave-whitepaper.pdf" download="Nullwave_Whitepaper.pdf">Download PDF<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="btn o" href="#whitepaper">Read online</a></div></div></section>
 
@@ -475,6 +492,13 @@ const arrow=make(i=>{const k=R(),z=(R()-.5)*.26,e=R()<.5?-1:1;
   if(k<.3)return R()<.5?[e*.2,.95-R()*.85,z]:[(R()-.5)*.4,.95-R()*.85,(R()<.5?-1:1)*.13];
   if(k<.66){const t=R(),y=.12-t*.62,w=.56*(1-t);return R()<.45?[e*w,y,z]:[(R()*2-1)*w,y,(R()<.5?-1:1)*.13]}
   const t=R();return t<.5?blob([(R()*2-1)*.86,-.86,0],.085):blob([e*.86,-.86+R()*.44,0],.085)});
+const STICK=[0,1,2].map(p=>make(i=>{const k=R(),q=()=>R()*2-1,face=(x0,x1,h,d)=>{const a=R();return a<.5?[x0+R()*(x1-x0),q()*h,(R()<.5?-1:1)*d]:a<.8?[x0+R()*(x1-x0),(R()<.5?-1:1)*h,q()*d]:[R()<.5?x0:x1,q()*h,q()*d]};let v;
+  if(k<.14){v=face(-1.12,-.72,.2,.09);}
+  else if(k<.17){v=[-.98+(R()-.5)*.09,(R()<.5?-.09:.09)+(R()-.5)*.07,-.1]}
+  else if(k<.5){v=face(-.72,1.05,.36,.15)}
+  else if(k<.58){const x=[-.13,.46][Math.floor(R()*2)];v=[x,q()*.36,(R()<.5?-1:1)*.15]}
+  else{const z=k<.9?p:Math.floor(R()*3),x0=[-.66,-.07,.52][z];v=[x0+R()*.47,q()*.3,q()*.12]}
+  const c=.3;return[v[0]*Math.cos(c)-v[1]*Math.sin(c),v[0]*Math.sin(c)+v[1]*Math.cos(c),v[2]]}));
 const book=make(i=>{
   const L=9,n=i%L,th=.16+n/(L-1)*(Math.PI-.32),u=R(),edge=R()<.16,row=Math.floor(R()*13);
   const v=edge?(R()<.5?-1:1):-.8+row/12*1.6,w=edge?u:.12+u*.76*(row%4===3?.6:1),b=.26*sin(w*Math.PI)*cos(th);
@@ -535,12 +559,12 @@ bend();
 
 const D0=['#5fd8c6','#ff5a43','#e6f5f2'],D1=['#1b0704','#fff1ec','#1b0704'],D2=['#0b5a5c','#ff5a43','#08282b'],D3=['#1d1445','#ffffff','#160f33'],D4=['#8ff0e0','#ff5a43','#e6f5f2'];
 // shape, colours, spin speed (0 = gentle sway), tilt, orbit speed
-const SC=[[orb,D0,.16,-.42],[vault,D1,.16,-.42],[knot,D2,.16,-.42],[weave,D3,.16,-.42],[helix,D4,.4,-.2],[hole,D0,0,-.2,1],[globe,D3,0,-.12],[brain,D1,0,-.14],[forever,D0,0,-.35,0,.2],[GYRO[0],D2,.22,-.3],[team,D4,0,-.34,-1],[coin,D1,.55,-.12],[stair,D2,.22,-.4],[arrow,D4,0,-.12],[book,D3,0,-.55],[own,D4,.16,-.42],[ask,D2,0,0],[drop,D0,.16,-.42]]
+const SC=[[orb,D0,.16,-.42],[vault,D1,.16,-.42],[knot,D2,.16,-.42],[weave,D3,.16,-.42],[helix,D4,.4,-.2],[hole,D0,0,-.2,1],[globe,D3,0,-.12],[brain,D1,0,-.14],[forever,D0,0,-.35,0,.2],[GYRO[0],D2,.22,-.3],[team,D4,0,-.34,-1],[coin,D1,.55,-.12],[stair,D2,.22,-.4],[arrow,D4,0,-.12],[STICK[0],D1,0,-.16],[forever,D0,0,-.35,0,.14],[book,D3,0,-.55],[own,D4,.16,-.42],[ask,D2,0,0],[drop,D0,.16,-.42]]
   .map(([s,c,spin,tilt,kep=0,dim=1])=>({s,c:c.slice(0,2).map(rgb),ink:c[2],spin,tilt,kep,dim}));
 const OWN=SC.findIndex(s=>s.s===own),BUILD=SC.findIndex(s=>s.s===globe);
-const CYC=SC.findIndex(s=>s.s===GYRO[0]);
+const CYC=SC.findIndex(s=>s.s===GYRO[0]),STK=SC.findIndex(s=>s.s===STICK[0]);
 // scenes whose sculpture changes while you stay on them
-const MO={[BUILD]:{s:THINGS,pick:0,was:0,turn:1},[CYC]:{s:GYRO,pick:0,was:0,turn:1}};
+const MO={[BUILD]:{s:THINGS,pick:0,was:0,turn:1},[CYC]:{s:GYRO,pick:0,was:0,turn:1},[STK]:{s:STICK,pick:0,was:0,turn:1}};
 const reshape=(k,i)=>{const o=MO[k];if(i!==o.pick){o.was=o.pick;o.pick=i;o.turn=0}};
 
 if(gl){
@@ -753,11 +777,26 @@ const rules=()=>{const L=+lim.value;$('#limo').textContent=L;
 lim.addEventListener('input',rules);
 $('#halt').addEventListener('click',e=>{halted=!halted;e.currentTarget.setAttribute('aria-pressed',halted);e.currentTarget.textContent=halted?'Let agents continue':'Pause all agents';rules()});
 
-/* ---- check a downloaded file against the published code ---- */
-$('#pick').addEventListener('change',async e=>{const f=e.target.files[0],o=$('#res');if(!f)return;o.className='';o.textContent='Checking…';
-  try{const h=[...new Uint8Array(await crypto.subtle.digest('SHA-512',await f.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase(),ok=h===$('#sum').textContent.trim(),old=$('#sum').dataset.old.split(' ').includes(h);
-    o.className=ok?'ok':old?'':'no';o.textContent=old?'This is a genuine older version. Download the new one above.':ok?'Genuine: this file matches the one we published.':'Not a match. Do not open this file. Delete it and download it again from this page.'}
-  catch{o.className='no';o.textContent='Your browser could not check this file. Compare the code below instead.'}e.target.value=''});
+/* ---- check a downloaded file against the published codes ---- */
+$$('.pick').forEach(p=>p.addEventListener('change',async()=>{const f=p.files[0],n=p.dataset.n,o=$('#res'+n),me=$('#sum'+n),other=$('#sum'+(n?'':'2'));if(!f)return;o.className='res';o.textContent='Checking…';
+  try{const h=[...new Uint8Array(await crypto.subtle.digest('SHA-512',await f.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase(),is=e=>e.textContent.trim()===h,old=e=>e.dataset.old.split(' ').includes(h);
+    const[k,t]=is(me)?['ok','Genuine: this file matches the one we published.']:old(me)?['','This is a genuine older version. Download the new one above.']:is(other)?['ok','Genuine, but this is our other download: the '+(n?'main wallet.':'USB stick.')]:old(other)?['','This is a genuine older version of our other download.']:['no','Not a match. Do not open this file. Delete it and download it again from this page.'];
+    o.className='res '+k;o.textContent=t}
+  catch{o.className='res no';o.textContent='Your browser could not check this file. Compare the code below instead.'}p.value=''}));
+
+/* ---- the three parts of the stick ---- */
+{const P=[['Start','Starts the computer','Debian Linux and Nullwave. Anyone can read this part, and it holds no secrets.'],['Letter box','Carries payments','Waiting payments and blocks travel here between your wallets. Anyone can read it, but nobody can spend with it.'],['Safe','Keeps your wallet','Your keys and history, encrypted with your start password. In Windows it looks empty: never format it.']],tb=$('#ptabs'),out=$('#part');
+  tb.innerHTML=P.map((x,i)=>`<button type="button" role="tab" id="p-${i}" aria-controls="part">${x[0]}</button>`).join('');
+  const show=i=>{reshape(STK,i);[...tb.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});out.setAttribute('aria-labelledby','p-'+i);out.innerHTML=`<b>${P[i][1]}</b>${P[i][2]}`};
+  tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...tb.children].indexOf(b))});
+  tb.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(MO[STK].pick+d+3)%3;show(n);tb.children[n].focus()}});show(0)}
+
+/* ---- video chapters ---- */
+{const C=[[0,'Start'],[21,'How it works'],[63,'What you need'],[83,'Prepare the stick'],[127,'Start from it'],[155,'Start password'],[183,'Make the wallet'],[217,'Fill it'],[263,'Pay'],[301,'Without internet'],[335,'Lost or stolen'],[363,'Every day']],v=$('#mov'),ol=$('#chap');
+  ol.innerHTML=C.map(([t,n])=>`<li><button type="button" data-t="${t}">${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} ${n}</button></li>`).join('');const bs=[...ol.querySelectorAll('button')];
+  ol.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const go=()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{})};if(v.readyState>0)go();else{v.addEventListener('loadedmetadata',go,{once:true});v.preload='metadata';v.load()}});
+  v.addEventListener('timeupdate',()=>{let k=0;C.forEach(([t],i)=>{if(v.currentTime>=t-.3)k=i});bs.forEach((b,i)=>b.classList.toggle('on',i===k&&v.currentTime>0))});
+  addEventListener('hashchange',()=>{if(inPaper())v.pause()})}
 
 /* ---- cards lean towards the pointer ---- */
 if(!RM&&matchMedia('(hover:hover)').matches)$$('.rcpt,.panel').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*6}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
